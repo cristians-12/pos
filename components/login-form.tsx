@@ -4,6 +4,7 @@ import { supabase } from '@/utils/supabase';
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import InputSecure from './input-secure';
+import CustomButton from './custom-button';
 
 interface LoginFormValues {
     email: string;
@@ -93,9 +94,13 @@ const LoginForm = () => {
                 ) : null}
             </div>
 
-            <button className='bg-orange-300 rounded-2xl font-bold py-3' type="submit" disabled={formik.isSubmitting}>
-                {formik.isSubmitting ? 'Iniciando sesión...' : 'Iniciar Sesión'}
-            </button>
+            <CustomButton
+                className='bg-orange-300 rounded-2xl font-bold py-3'
+                innerText='Iniciar Sesión'
+                loading={formik.isSubmitting}
+                disabled={formik.isSubmitting}
+
+            />
         </form>
     );
 };
