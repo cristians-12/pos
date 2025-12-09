@@ -1,7 +1,6 @@
 import { imageBusiness } from '@/assets/images';
 import LoginForm from '@/components/login-form';
 import Image from 'next/image';
-import React from 'react';
 
 export default function page() {
     return (
