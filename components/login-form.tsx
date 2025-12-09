@@ -3,8 +3,8 @@
 import { supabase } from '@/utils/supabase';
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
+import InputSecure from './input-secure';
 
-// 🚨 Define la estructura del formulario
 interface LoginFormValues {
     email: string;
     password: string;
@@ -36,7 +36,6 @@ const LoginForm = () => {
             setSubmitting(true);
             setErrorMessage(null);
 
-            // Usar signInWithPassword para login
             const { data, error } = await supabase.auth.signInWithPassword({
                 email: values.email,
                 password: values.password,
@@ -55,48 +54,46 @@ const LoginForm = () => {
     });
 
     return (
-        <form onSubmit={formik.handleSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
-            <h2>Inicio de Sesión POS</h2>
+        <form onSubmit={formik.handleSubmit} className={'m-auto flex flex-col gap-5'}>
+            <h2 className='font-bold text-2xl'>Bienvenido de vuelta</h2>
 
-            {/* Muestra errores de Supabase */}
             {errorMessage && (
                 <div style={{ color: 'white', backgroundColor: 'red', padding: '10px', marginBottom: '15px' }}>
                     {errorMessage}
                 </div>
             )}
 
-            <div>
+            <div className='flex flex-col'>
                 <label htmlFor="email">Email</label>
-                <input
+                <InputSecure
                     id="email"
                     name="email"
                     type="email"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.email}
+                    className={'bg-[#E5E5E5] p-2 rounded-md'}
                 />
                 {formik.touched.email && formik.errors.email ? (
                     <div style={{ color: 'orange' }}>{formik.errors.email}</div>
                 ) : null}
-            </div>
 
-
-            <div>
                 <label htmlFor="password">Contraseña</label>
-                <input
+                <InputSecure
                     id="password"
                     name="password"
                     type="password"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.password}
+                    className={'bg-[#E5E5E5] p-2 rounded-md'}
                 />
                 {formik.touched.password && formik.errors.password ? (
                     <div style={{ color: 'orange' }}>{formik.errors.password}</div>
                 ) : null}
             </div>
 
-            <button type="submit" disabled={formik.isSubmitting}>
+            <button className='bg-orange-300 rounded-2xl font-bold py-3' type="submit" disabled={formik.isSubmitting}>
                 {formik.isSubmitting ? 'Iniciando sesión...' : 'Iniciar Sesión'}
             </button>
         </form>
