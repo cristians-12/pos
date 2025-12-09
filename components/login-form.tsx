@@ -64,7 +64,7 @@ const LoginForm = () => {
                 </div>
             )}
 
-            <div className='flex flex-col'>
+            <div className='flex flex-col p-3'>
                 <label htmlFor="email">Email</label>
                 <InputSecure
                     id="email"
@@ -73,7 +73,7 @@ const LoginForm = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.email}
-                    className={'bg-[#E5E5E5] p-2 rounded-md'}
+                    className={'bg-[#E5E5E5] p-2 rounded-md w-full'}
                 />
                 {formik.touched.email && formik.errors.email ? (
                     <div style={{ color: 'orange' }}>{formik.errors.email}</div>
@@ -87,7 +87,7 @@ const LoginForm = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.password}
-                    className={'bg-[#E5E5E5] p-2 rounded-md'}
+                    className={'bg-[#E5E5E5] p-2 rounded-md w-full'}
                 />
                 {formik.touched.password && formik.errors.password ? (
                     <div style={{ color: 'orange' }}>{formik.errors.password}</div>
@@ -95,7 +95,7 @@ const LoginForm = () => {
             </div>
 
             <CustomButton
-                className='bg-orange-300 rounded-2xl font-bold py-3'
+                className='bg-orange-300 rounded-2xl font-bold py-3 mx-3'
                 innerText='Iniciar Sesión'
                 loading={formik.isSubmitting}
                 disabled={formik.isSubmitting}

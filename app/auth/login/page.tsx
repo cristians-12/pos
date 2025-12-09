@@ -6,9 +6,9 @@ import React from 'react';
 export default function page() {
     return (
         <main>
-            <section className='flex'>
-                <div className='w-[60%]'>
-                    <Image className='w-full h-screen object-cover' width={500} height={500} src={imageBusiness} alt='image' />
+            <section className='md:flex'>
+                <div className='md:w-[60%]'>
+                    <Image className='w-full md:h-screen object-cover' width={500} height={500} src={imageBusiness} alt='image' />
                 </div>
                 <LoginForm />
             </section>
