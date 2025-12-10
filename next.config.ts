@@ -1,15 +1,17 @@
+import { NextConfig } from "next";
 
-import { NextConfig } from "next"; 
-
-const nextConfig = {
-
+const nextConfig: NextConfig = {
   compiler: {
-    suppressExtraneousWarnings: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'awpxhxythmrstoylyslw.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
+    ],
   },
 };
 
-
-export default nextConfig as NextConfig;
+export default nextConfig;

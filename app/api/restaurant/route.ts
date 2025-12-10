@@ -47,16 +47,14 @@ export async function POST(req) {
     if (!access || !refresh)
         return NextResponse.json({ error: "No autorizado" }, { status: 401 });
 
-    const supa = createServerClient(access);
 
-    console.log("ACCESS TOKEN:", access)
-    console.log("AUTH HEADER REAL:", supa.headers)
+    const { supabase: supa, session, error: sessionError } = await createServerClient(access, refresh)
 
-    const { data: userData } = await supa.auth.getUser();
+    if (sessionError || !supa) {
+        return NextResponse.json({ error: "Sesión inválida o expirada" }, { status: 401 })
+    }
 
-    // console.log('usuario es', supa.auth);
-
-    const user = userData?.user
+    const user = session?.user
 
     if (!user)
         return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
@@ -68,15 +66,23 @@ export async function POST(req) {
     const address = formData.get("address")
     const image = formData.get("image")
 
+
     const { data: existing } = await supa
         .from("restaurant")
         .select("*")
         .eq("user_id", user.id)
         .maybeSingle()
 
-    let image_url = existing?.image_url ?? null
+    if (existing) {
+        return NextResponse.json(
+            { error: "Ya tienes un restaurante registrado" }, 
+            { status: 400 }
+        )
+    }
 
-    if (image) {
+    let image_url = null
+
+    if (image && image.size > 0) {
         const fileName = `restaurants/${user.id}-${randomUUID()}`
 
         const { error: uploadError } = await supa.storage
@@ -86,8 +92,10 @@ export async function POST(req) {
                 upsert: true
             })
 
-        if (uploadError)
+        if (uploadError) {
+            console.log("Upload error:", uploadError)
             return NextResponse.json({ error: uploadError.message }, { status: 400 })
+        }
 
         const { data: urlData } = supa.storage
             .from("avatars")
@@ -105,9 +113,30 @@ export async function POST(req) {
             image_url,
             user_id: user.id
         })
+        .select()
+        .single()
 
-    if (error)
+    if (error) {
+        console.log("Insert error:", error)
         return NextResponse.json({ error: error.message }, { status: 400 })
+    }
 
-    return NextResponse.json(data, { status: 201 })
+    const response = NextResponse.json(data, { status: 201 })
+    
+    if (session && session.access_token !== access) {
+        response.cookies.set('access_token', session.access_token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 24 * 7 
+        })
+        response.cookies.set('refresh_token', session.refresh_token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 24 * 7
+        })
+    }
+
+    return response
 }

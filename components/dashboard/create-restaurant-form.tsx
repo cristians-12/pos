@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
+import Image from 'next/image'
+import { userPlaceholder } from '@/assets/images'
 
 export default function CreateRestaurantForm({ onSubmit }) {
   const [preview, setPreview] = useState(null)
@@ -33,30 +35,46 @@ export default function CreateRestaurantForm({ onSubmit }) {
       }}
     >
       {({ setFieldValue, isSubmitting }) => (
-        <Form>
-          <div>
-            <label>Nombre</label>
-            <Field name="name" />
-            <ErrorMessage name="name" component="div" />
+        <Form className='flex flex-col w-[4 className="w-full"0%] mx-auto items-center gap-5'>
+
+          <Image
+            src={preview ? preview : userPlaceholder}
+            alt="preview"
+            width={300}
+            height={300}
+            className='w-[200px] rounded-full'
+          />
+
+
+          <div className="w-full">
+            <label>Nombre</label> <br />
+            <Field name="name" className="bg-white w-full p-2 rounded-[7px]" />
+            <ErrorMessage className='text-red-500' name="name" component="div" />
           </div>
 
-          <div>
-            <label>Descripción</label>
-            <Field name="description" />
-            <ErrorMessage name="description" component="div" />
+          <div className="w-full">
+            <Field
+              placeholder="Describe tu restaurante, especialidades, ambiente..."
+              name="description"
+              as="textarea"
+              rows={6}
+              className="bg-white w-full p-2 rounded-[7px] mt-5"
+            />
+            <ErrorMessage className='text-red-500' name="description" component="div" />
           </div>
 
-          <div>
+          <div className="w-full">
             <label>Dirección</label>
-            <Field name="address" />
-            <ErrorMessage name="address" component="div" />
+            <Field name="address" className="bg-white w-full p-2 rounded-[7px]" />
+            <ErrorMessage className='text-red-500' name="address" component="div" />
           </div>
 
-          <div>
-            <label>Imagen</label>
+          <div className="w-full">
+            <label>Imagen</label> <br />
             <input
               type="file"
               accept="image/*"
+              className='bg-orange-300 p-2 rounded-[7px]'
               onChange={(e) => {
                 const file = e.target.files[0]
                 setFieldValue("image", file)
@@ -68,15 +86,7 @@ export default function CreateRestaurantForm({ onSubmit }) {
             />
           </div>
 
-          {preview && (
-            <img 
-              src={preview} 
-              alt="preview" 
-              style={{ width: 120, marginTop: 10 }}
-            />
-          )}
-
-          <button type="submit" disabled={isSubmitting}>
+          <button className='bg-orange-300 py-3 rounded-[7px] cursor-pointer mt-5' type="submit" disabled={isSubmitting}>
             Crear Restaurante
           </button>
         </Form>

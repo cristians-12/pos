@@ -3,6 +3,7 @@
 import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import CreateRestaurantForm from '@/components/dashboard/create-restaurant-form'
+import Image from 'next/image'
 
 export default function Page() {
 
@@ -29,7 +30,7 @@ export default function Page() {
 
 
     return (
-        <section className="p-6">
+        <section className="p-6 min-h-[90dvh] flex flex-col items-center justify-center">
 
 
             {
@@ -37,10 +38,10 @@ export default function Page() {
                     ?
                     <>
                         <h1 className="text-2xl font-bold">Mi Restaurante</h1>
-                        <div className="mt-4 bg-white p-4 rounded shadow">
-                            <p><strong>Nombre:</strong> {data?.name}</p>
-                            <p><strong>Dirección:</strong> {data?.address}</p>
-                            <p><strong>ID:</strong> {data?.id}</p>
+                        <div className="mt-4 bg-white p-4 rounded shadow flex flex-col items-center">
+                            <Image className='rounded-full w-[300px] h-[300px] object-cover' width={500} height={500} src={data.image_url} alt='restaurant logo' />
+                            <p className='font-bold text-2xl'>{data?.name}</p>
+                            <p>{data?.address}</p>
                         </div>
                     </>
                     :
