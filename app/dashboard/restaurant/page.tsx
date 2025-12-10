@@ -32,9 +32,7 @@ export default function Page() {
 
 
     return (
-        <section className="p-6 min-h-[90dvh] flex flex-col items-center justify-center">
-
-
+        <section className="p-6 min-h-[90dvh] flex flex-col items-center">
             {
                 data && !error
                     ?
