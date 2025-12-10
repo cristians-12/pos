@@ -11,8 +11,8 @@ export default function Page() {
                 <div className='md:w-[60%]'>
                     <Image 
                         className='w-full md:h-screen object-cover' 
-                        width={500} 
-                        height={500} 
+                        width={2000} 
+                        height={2000} 
                         src={imageBusiness} 
                         alt='image' 
                     />
