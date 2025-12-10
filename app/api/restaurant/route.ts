@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/utils/supabase'
 import { randomUUID } from 'crypto'
 import { createServerClient } from '@/utils/supabase/createServerClient'
 
-export async function GET(req) {
+export async function GET(req: NextRequest) {
 
     const cookies = req.headers.get("cookie") || ""
 
@@ -38,7 +38,7 @@ export async function GET(req) {
 
 
 
-export async function POST(req) {
+export async function POST(req: NextRequest) {
     const cookies = req.headers.get("cookie") || ""
 
     const access = cookies.split("; ").find(c => c.startsWith("access_token="))?.split("=")[1]
@@ -75,7 +75,7 @@ export async function POST(req) {
 
     if (existing) {
         return NextResponse.json(
-            { error: "Ya tienes un restaurante registrado" }, 
+            { error: "Ya tienes un restaurante registrado" },
             { status: 400 }
         )
     }
@@ -122,13 +122,13 @@ export async function POST(req) {
     }
 
     const response = NextResponse.json(data, { status: 201 })
-    
+
     if (session && session.access_token !== access) {
         response.cookies.set('access_token', session.access_token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
-            maxAge: 60 * 60 * 24 * 7 
+            maxAge: 60 * 60 * 24 * 7
         })
         response.cookies.set('refresh_token', session.refresh_token, {
             httpOnly: true,
