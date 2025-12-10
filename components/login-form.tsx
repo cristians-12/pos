@@ -1,31 +1,26 @@
 "use client"
 
-import { supabase } from '@/utils/supabase';
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import InputSecure from './input-secure';
 import CustomButton from './custom-button';
-
-interface LoginFormValues {
-    email: string;
-    password: string;
-}
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const LoginForm = () => {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const router = useRouter();
+    const searchParams = useSearchParams();
 
-    const formik = useFormik<LoginFormValues>({
+    const formik = useFormik({
         initialValues: {
             email: '',
             password: '',
         },
 
         validate: values => {
-            const errors: Partial<LoginFormValues> = {};
+            const errors: any = {};
             if (!values.email) {
                 errors.email = 'El email es obligatorio';
-            } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.email)) {
-                errors.email = 'Formato de email inválido';
             }
             if (!values.password) {
                 errors.password = 'La contraseña es obligatoria';
@@ -37,17 +32,29 @@ const LoginForm = () => {
             setSubmitting(true);
             setErrorMessage(null);
 
-            const { data, error } = await supabase.auth.signInWithPassword({
-                email: values.email,
-                password: values.password,
-            });
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(values)
+                });
 
-            if (error) {
-                setErrorMessage(error.message);
-                console.error('Error de autenticación:', error.message);
-            } else {
-                alert('¡Inicio de sesión exitoso!');
-                console.log('Usuario autenticado:', data.user);
+                const result = await response.json();
+
+                if (!response.ok) {
+                    setErrorMessage(result.error || 'Error al iniciar sesión');
+                    setSubmitting(false);
+                    return;
+                }
+
+                // REDIRECCIÓN AQUÍ
+                const redirect = searchParams.get("redirect") || "/dashboard";
+                router.push(redirect);
+
+            } catch (err) {
+                setErrorMessage('Error inesperado. Intenta de nuevo.');
             }
 
             setSubmitting(false);
@@ -55,8 +62,8 @@ const LoginForm = () => {
     });
 
     return (
-        <form onSubmit={formik.handleSubmit} className={'m-auto flex flex-col gap-5'}>
-            <h2 className='font-bold text-2xl'>Bienvenido de vuelta</h2>
+        <form onSubmit={formik.handleSubmit} className="m-auto flex flex-col gap-5">
+            <h2 className="font-bold text-2xl">Bienvenido de vuelta</h2>
 
             {errorMessage && (
                 <div style={{ color: 'white', backgroundColor: 'red', padding: '10px', marginBottom: '15px' }}>
@@ -64,7 +71,7 @@ const LoginForm = () => {
                 </div>
             )}
 
-            <div className='flex flex-col p-3'>
+            <div className="flex flex-col p-3">
                 <label htmlFor="email">Email</label>
                 <InputSecure
                     id="email"
@@ -73,11 +80,8 @@ const LoginForm = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.email}
-                    className={'bg-[#E5E5E5] p-2 rounded-md w-full'}
+                    className="bg-[#E5E5E5] p-2 rounded-md w-full"
                 />
-                {formik.touched.email && formik.errors.email ? (
-                    <div style={{ color: 'orange' }}>{formik.errors.email}</div>
-                ) : null}
 
                 <label htmlFor="password">Contraseña</label>
                 <InputSecure
@@ -87,19 +91,15 @@ const LoginForm = () => {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     value={formik.values.password}
-                    className={'bg-[#E5E5E5] p-2 rounded-md w-full'}
+                    className="bg-[#E5E5E5] p-2 rounded-md w-full"
                 />
-                {formik.touched.password && formik.errors.password ? (
-                    <div style={{ color: 'orange' }}>{formik.errors.password}</div>
-                ) : null}
             </div>
 
             <CustomButton
-                className='bg-orange-300 rounded-2xl font-bold py-3 mx-3'
-                innerText='Iniciar Sesión'
+                className="bg-orange-300 rounded-2xl font-bold py-3 mx-3"
+                innerText="Iniciar Sesión"
                 loading={formik.isSubmitting}
                 disabled={formik.isSubmitting}
-
             />
         </form>
     );
