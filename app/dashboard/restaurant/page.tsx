@@ -4,6 +4,8 @@ import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import CreateRestaurantForm from '@/components/dashboard/create-restaurant-form'
 import Image from 'next/image'
+import MeatballLoader from '@/components/loaders/loader'
+import FullScreenLoader from '@/components/loaders/fullscreen-loader'
 
 export default function Page() {
 
@@ -26,7 +28,7 @@ export default function Page() {
         console.log(data)
     }
 
-    if (isLoading) return <p>Cargando...</p>
+    if (isLoading) return <FullScreenLoader height='90dvh' />
 
 
     return (
