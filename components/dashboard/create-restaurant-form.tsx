@@ -47,8 +47,6 @@ export default function CreateRestaurantForm({ onSubmit }) {
     >
       {({ setFieldValue, isSubmitting }) => (
         <Form className='flex flex-col w-full max-w-2xl mx-auto items-center gap-5'>
-
-          {/* 🖼️ PORTADA / COVER */}
           <div className="w-full relative">
             <label className="font-semibold mb-2 block">Imagen de Portada</label>
             <div className="relative w-full h-48 bg-gray-200 rounded-xl overflow-hidden group">
@@ -79,7 +77,7 @@ export default function CreateRestaurantForm({ onSubmit }) {
             <p className="text-gray-500 text-sm mt-1">Recomendado: 1200 x 400 px</p>
           </div>
 
-          {/* 🔵 LOGO / AVATAR */}
+
           <div className="relative -mt-16 z-10">
             <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group">
               <Image
@@ -89,7 +87,6 @@ export default function CreateRestaurantForm({ onSubmit }) {
                 className="object-cover"
               />
               
-              {/* Overlay para cambiar imagen */}
               <label className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer rounded-full">
                 <span className="text-white text-2xl">📷</span>
                 <input
