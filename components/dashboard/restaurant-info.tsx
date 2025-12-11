@@ -18,7 +18,7 @@ export default function RestaurantInfo({ restaurant }: { restaurant: RestaurantT
 
                 </div>
                 <Image
-                    className='rounded-full w-[300px] h-[300px] object-cover mt-[-5%] z-30'
+                    className='rounded-full md:w-[20%] md:h-[20%] w-[50%] h-[50%] object-cover md:mt-[-10%] mt-[-30%] z-30 border-[6px] border-gray-200'
                     width={500}
                     height={500}
                     src={restaurant.image_url || userPlaceholder}
