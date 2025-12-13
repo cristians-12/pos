@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
 
     const isLoggedIn = !!access && !!refresh
 
-    const protectedRoutes = ['/dashboard', '/perfil', '/cuenta', '/admin']
+    const protectedRoutes = ['/dashboard', '/perfil', '/cuenta', '/admin', '/']
     const isProtected = protectedRoutes.some(route => pathname.startsWith(route))
 
     if (isProtected && !isLoggedIn) {
@@ -30,6 +30,7 @@ export const config = {
         '/dashboard/:path*',
         '/perfil/:path*',
         '/cuenta/:path*',
-        '/admin/:path*'
+        '/admin/:path*',
+        '/'
     ]
 }

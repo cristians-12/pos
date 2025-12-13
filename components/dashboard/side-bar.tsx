@@ -6,10 +6,10 @@ export default function SideBar() {
             <h2 className="text-xl font-bold mb-6">Dashboard</h2>
 
             <nav className="flex flex-col gap-3">
-                <a href="/dashboard" className="hover:text-blue-600">Inicio</a>
-                <a href="/dashboard/orders" className="hover:text-blue-600">Pedidos</a>
-                <a href="/dashboard/restaurant" className="hover:text-blue-600">Mi restaurante</a>
-                <a href="/dashboard/settings" className="hover:text-blue-600">Ajustes</a>
+                <a href="/dashboard" className="hover:text-orange-100">Inicio</a>
+                <a href="/dashboard/menu" className="hover:text-orange-100">Mi Menu</a>
+                <a href="/dashboard/restaurant" className="hover:text-orange-100">Mi restaurante</a>
+                <a href="/dashboard/settings" className="hover:text-orange-100">Ajustes</a>
             </nav>
         </aside>
     );
