@@ -15,8 +15,8 @@ export default function CreateRestaurantForm({ onSubmit }) {
         description: '',
         address: '',
         phone_number: '',
-        logo: null,        // Antes era "image"
-        cover_image: null  // Nueva
+        logo: null,
+        cover_image: null  
       }}
       validationSchema={Yup.object({
         name: Yup.string().required('Requerido'),
