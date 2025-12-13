@@ -1,4 +1,5 @@
 'use client'
+import InputFormik from '@/components/input-formik';
 import { IIngredient } from '@/types/menu/interface';
 import { Field, Form, Formik } from 'formik';
 import React from 'react';
@@ -25,11 +26,19 @@ export default function CreateMenuForm({ ingredients }: Props) {
                 ({ values }) =>
                 (<Form className='flex flex-col '>
                     <label>Nombre del platillo</label>
-                    <Field name="name" type="text" />
+                    <InputFormik
+                        name='name'
+                        type='text'
+                        value={values.name}
+                    />
                     <label>Precio</label>
-                    <Field name="price" type="number" />
+                    <InputFormik
+                        name='price'
+                        type='number'
+                        value={values.price}
+                    />
                     <div>
-                        <label>Ingredientes</label> <br />
+                        <label>Tus ingredientes</label> <br />
                         {ingredients.map((ingredient) => (
                             <label key={ingredient.id}>
                                 <Field
