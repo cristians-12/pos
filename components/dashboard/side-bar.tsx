@@ -9,6 +9,7 @@ export default function SideBar() {
                 <a href="/dashboard" className="hover:text-orange-100">Inicio</a>
                 <a href="/dashboard/menu" className="hover:text-orange-100">Mi Menu</a>
                 <a href="/dashboard/restaurant" className="hover:text-orange-100">Mi restaurante</a>
+                <a href="/dashboard/ingredients" className="hover:text-orange-100">Mis ingredientes</a>
                 <a href="/dashboard/settings" className="hover:text-orange-100">Ajustes</a>
             </nav>
         </aside>

@@ -1,3 +1,4 @@
+import { supabase } from "@/utils/supabase";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -9,5 +10,19 @@ export async function GET(req: NextRequest) {
     if (!access || !refresh)
         return NextResponse.json({ error: "No autorizado" }, { status: 401 });
 
+    try {
+        const { data:ingredients } = await supabase
+            .from('ingredient')
+            .select("*");
+
+        return NextResponse.json(ingredients);
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ error: "Error al obtener los ingredientes" }, { status: 500 });
+
+    }
+}
+
+export async function POST(req:NextRequest){
     
 }

@@ -1,19 +1,20 @@
+"use client"
 import InputFormik from "@/components/input-formik";
 import { Form, Formik } from "formik";
 
 interface Props{
-    onSubmit: (values: any) => void;
+    onSubmitForm: (values: any) => void;
 
 }
 
-export default function CreateIngredientForm({onSubmit}:Props) {
+export default function CreateIngredientForm({onSubmitForm}:Props) {
     return (
         <Formik
             initialValues={{
                 name: '',
                 price: 0
             }}
-            onSubmit={onSubmit}
+            onSubmit={onSubmitForm}
         >
             {
                 ({ values }) => (

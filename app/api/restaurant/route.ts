@@ -92,12 +92,11 @@ export async function POST(req: NextRequest) {
   if (!user)
     return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
 
-  // Verificar si ya existe
   const { data: existing } = await supa
     .from("restaurant")
     .select("*")
     .eq("user_id", user.id)
-    .maybeSingle()
+    .maybeSingle();
 
   if (existing)
     return NextResponse.json({ error: "Ya tienes un restaurante registrado" }, { status: 400 })
