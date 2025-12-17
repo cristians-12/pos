@@ -42,10 +42,10 @@ async function deleteOldImage(supa: any, imageUrl: string | null) {
 }
 
 export async function GET(req: NextRequest) {
-  const cookies = req.headers.get("cookie") || ""
+  const cookies = req.headers.get("cookie") || "";
 
-  const access = cookies.split("; ").find(c => c.startsWith("access_token="))?.split("=")[1]
-  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token="))?.split("=")[1]
+  const access = cookies.split("; ").find(c => c.startsWith("access_token="))?.split("=")[1];
+  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token="))?.split("=")[1];
 
   if (!access || !refresh)
     return NextResponse.json({ error: "No autorizado" }, { status: 401 })
@@ -55,8 +55,8 @@ export async function GET(req: NextRequest) {
     refresh_token: refresh
   })
 
-  const { data: userData } = await supabase.auth.getUser()
-  const user = userData?.user
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData?.user;
 
   if (!user)
     return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
@@ -92,12 +92,11 @@ export async function POST(req: NextRequest) {
   if (!user)
     return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
 
-  // Verificar si ya existe
   const { data: existing } = await supa
     .from("restaurant")
     .select("*")
     .eq("user_id", user.id)
-    .maybeSingle()
+    .maybeSingle();
 
   if (existing)
     return NextResponse.json({ error: "Ya tienes un restaurante registrado" }, { status: 400 })
