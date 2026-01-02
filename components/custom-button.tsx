@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ButtonHTMLAttributes } from 'react';
 import Loader from './loader';
 
 interface Props {
@@ -7,6 +7,7 @@ interface Props {
     loading?: boolean;
     onClick?: () => void;
     disabled?: boolean;
+    type?: "button" | "submit" | "reset";
 }
 
 export default function CustomButton({
@@ -14,10 +15,11 @@ export default function CustomButton({
     innerText,
     loading,
     onClick,
-    disabled
+    disabled,
+    type
 }: Props) {
     return (
-        <button className={`${className} flex justify-center`} disabled={disabled} onClick={onClick}>
+        <button type={type ?? 'button'} className={`${className} flex justify-center`} disabled={disabled} onClick={onClick}>
             {
                 loading
                     ? <Loader color='red-500' />

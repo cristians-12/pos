@@ -44,8 +44,8 @@ async function deleteOldImage(supa: any, imageUrl: string | null) {
 export async function GET(req: NextRequest) {
   const cookies = req.headers.get("cookie") || "";
 
-  const access = cookies.split("; ").find(c => c.startsWith("access_token="))?.split("=")[1];
-  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token="))?.split("=")[1];
+  const access = cookies.split("; ").find(c => c.startsWith("access_token"))?.split("=")[1];
+  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token"))?.split("=")[1];
 
   if (!access || !refresh)
     return NextResponse.json({ error: "No autorizado" }, { status: 401 })
@@ -56,6 +56,7 @@ export async function GET(req: NextRequest) {
   })
 
   const { data: userData } = await supabase.auth.getUser();
+
   const user = userData?.user;
 
   if (!user)
@@ -72,7 +73,6 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json(restaurant)
 }
-
 
 export async function POST(req: NextRequest) {
   const cookies = req.headers.get("cookie") || ""

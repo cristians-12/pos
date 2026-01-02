@@ -1,14 +1,36 @@
 'use client'
 import InputFormik from '@/components/input-formik';
+import { createMenu, CreateMenuData } from '@/services/menu.service';
 import { IIngredient } from '@/types/menu/interface';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Field, Form, Formik } from 'formik';
-import React from 'react';
 
 interface Props {
     ingredients: IIngredient[];
 }
 
 export default function CreateMenuForm({ ingredients }: Props) {
+
+    const queryClient = useQueryClient();
+
+    const createMenuMutation = useMutation({
+        mutationFn: createMenu,
+        onSuccess: () => {
+            // Invalidar queries relacionadas para refrescar datos
+            queryClient.invalidateQueries({ queryKey: ['menus'] });
+
+            // router.push('/menus');
+        },
+        onError: (error: any) => {
+            console.error('Error al crear menú:', error);
+            alert(`Error: ${error.message}`);
+        }
+    });
+
+    const handleSubmit = (values: CreateMenuData) => {
+        createMenuMutation.mutate(values);
+    };
+
     return (
         <Formik
             initialValues={
@@ -18,9 +40,7 @@ export default function CreateMenuForm({ ingredients }: Props) {
                     ingredients: []
                 }
             }
-            onSubmit={(values) => {
-                console.log(values);
-            }}
+            onSubmit={handleSubmit}
         >
             {
                 ({ values }) =>
@@ -50,6 +70,7 @@ export default function CreateMenuForm({ ingredients }: Props) {
                             </label>
                         ))}
                     </div>
+                    <button>Enviar</button>
                 </Form>
                 )
             }
