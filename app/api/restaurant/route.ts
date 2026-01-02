@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/utils/supabase'
 import { randomUUID } from 'crypto'
-import { createServerClient } from '@/utils/supabase/createServerClient'
 
 // Función helper para subir imágenes
 async function uploadImage(

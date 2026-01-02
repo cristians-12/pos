@@ -1,4 +1,8 @@
-import { supabase } from "@/utils/supabase";
+"use server";
+import { createSupabaseServerClient } from "@/utils/supabase/createServerClient";
+import { cookies } from "next/headers";
+
+
 
 
 export interface CreateMenuData {
@@ -8,6 +12,8 @@ export interface CreateMenuData {
 }
 
 export const createMenu = async (data: CreateMenuData) => {
+    const supabase = await createSupabaseServerClient()
+
     const { data: { user }, error: userError } = await supabase.auth.getUser();
 
     if (userError || !user) {
@@ -15,17 +21,13 @@ export const createMenu = async (data: CreateMenuData) => {
         throw new Error("Usuario no autenticado");
     }
 
-    
-    const { data: profile } = await supabase
-        .from('profiles')
-        .select('restaurant_id')
-        .eq('id', user?.id)
+    const { data: restaurant } = await supabase
+        .from('restaurant')
+        .select('id')
+        .eq('user_id', user?.id)
         .single();
 
-    console.log('usuario es', user);
-    console.log('Perfil es', profile);
-
-    const restaurantId = profile?.restaurant_id;
+    const restaurantId = restaurant?.id;
 
     const { data: menuData, error: menuError } = await supabase
         .from('menu_item')

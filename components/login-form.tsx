@@ -48,8 +48,7 @@ const LoginForm = () => {
                     setSubmitting(false);
                     return;
                 }
-
-                // REDIRECCIÓN AQUÍ
+                
                 const redirect = searchParams.get("redirect") || "/dashboard";
                 router.push(redirect);
 
