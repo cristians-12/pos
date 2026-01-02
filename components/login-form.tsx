@@ -100,6 +100,7 @@ const LoginForm = () => {
                 innerText="Iniciar Sesión"
                 loading={formik.isSubmitting}
                 disabled={formik.isSubmitting}
+                type='submit'
             />
         </form>
     );

@@ -8,12 +8,31 @@ export interface CreateMenuData {
 }
 
 export const createMenu = async (data: CreateMenuData) => {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+        console.error("No hay sesión activa");
+        throw new Error("Usuario no autenticado");
+    }
+
+    
+    const { data: profile } = await supabase
+        .from('profiles')
+        .select('restaurant_id')
+        .eq('id', user?.id)
+        .single();
+
+    console.log('usuario es', user);
+    console.log('Perfil es', profile);
+
+    const restaurantId = profile?.restaurant_id;
+
     const { data: menuData, error: menuError } = await supabase
         .from('menu_item')
         .insert({
             name: data.name,
             price: data.price,
-            restaurant_id:
+            restaurant_id: restaurantId
         })
         .select()
         .single();
