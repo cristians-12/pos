@@ -1,3 +1,5 @@
+"use client"
+import { logOut } from '@/services/auth.service';
 import React from 'react';
 
 export default function SideBar() {
@@ -11,6 +13,7 @@ export default function SideBar() {
                 <a href="/dashboard/restaurant" className="hover:text-orange-100">Mi restaurante</a>
                 <a href="/dashboard/ingredients" className="hover:text-orange-100">Mis ingredientes</a>
                 <a href="/dashboard/settings" className="hover:text-orange-100">Ajustes</a>
+                <button onClick={logOut} className='justify-self-center'>Cerrar sesion</button>
             </nav>
         </aside>
     );

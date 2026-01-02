@@ -13,6 +13,7 @@ export const createMenu = async (data: CreateMenuData) => {
         .insert({
             name: data.name,
             price: data.price,
+            restaurant_id:
         })
         .select()
         .single();
