@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto"
+import { supabase } from '@/utils/supabase'
 
 export async function uploadImage(
     supa: any,
@@ -6,26 +7,30 @@ export async function uploadImage(
     folder: string,
     userId: string,
     bucketName: string
-): Promise<string | null> {
-    const fileName = `${folder}/${userId}-${randomUUID()}`
+): Promise<string> {
 
-    const { error: uploadError } = await supa.storage
+    const fileExt = file.name.split('.').pop()
+    const fileName = `${userId}-${randomUUID()}.${fileExt}`
+
+    const cleanFolder = folder
+        .toLowerCase()
+        .replace(/\s+/g, '-');
+
+    const filePath = `${cleanFolder}/${fileName}`
+
+    const { error } = await supa.storage
         .from(bucketName)
-        .upload(fileName, file, {
+        .upload(filePath, file, {
             contentType: file.type,
-            upsert: true
+            upsert: true,
         })
 
-    if (uploadError) {
-        console.log("Upload error:", uploadError)
-        return null
+    if (error) {
+        console.error("Upload error:", error)
+        throw error
     }
 
-    const { data: urlData } = supa.storage
-        .from("avatars")
-        .getPublicUrl(fileName)
-
-    return urlData.publicUrl
+    return filePath
 }
 
 // Función helper para eliminar imagen anterior
@@ -36,4 +41,17 @@ export async function deleteOldImage(supa: any, imageUrl: string | null) {
     if (oldPath) {
         await supa.storage.from("avatars").remove([oldPath])
     }
+}
+
+export const getMenuImageUrl = (path: string, width = 500, bucketName: string) => {
+    const { data } = supabase.storage
+        .from(bucketName)
+        .getPublicUrl(path, {
+            transform: {
+                width,
+                quality: 75,
+            },
+        })
+
+    return data.publicUrl
 }

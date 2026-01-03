@@ -2,8 +2,10 @@
 
 import FullScreenLoader from '@/components/loaders/fullscreen-loader'
 import MeatballLoader from '@/components/loaders/loader'
+import { getMenuImageUrl } from '@/services/image.service'
 import { supabase } from '@/utils/supabase'
 import { useQuery } from '@tanstack/react-query'
+import Image from 'next/image'
 import React from 'react'
 
 export default function MenuItemList() {
@@ -31,6 +33,15 @@ export default function MenuItemList() {
         <div className='mt-5 flex gap-10 flex-wrap'>
             {data?.map((item) => (
                 <div key={item.id}>
+                    {item.image_url && (
+                        <Image
+                            src={getMenuImageUrl(item.image_path, 500, 'menu')}
+                            alt={item.name}
+                            width={500}
+                            height={500}
+                            className="rounded-lg"
+                        />
+                    )}
                     <p className='font-bold'>{item.name}</p>
                     <p>
                         ${item.price.toLocaleString('es-CO')}
