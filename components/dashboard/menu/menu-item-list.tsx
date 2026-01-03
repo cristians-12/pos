@@ -8,34 +8,35 @@ import React from 'react'
 
 export default function MenuItemList() {
 
-  const fetchMenuItems = async () => {
-    const { data, error } = await supabase
-      .from('menu_item')
-      .select('*')
-      .eq('restaurant_id', 5)
-
-    if (error) {
-      throw error
+    const fetchMenuItems = async () => {
+        const { data, error } = await supabase
+            .from('menu_item')
+            .select('*')
+            .eq('restaurant_id', 5)
+        if (error) {
+            throw error
+        }
+        return data
     }
 
-    return data
-  }
+    const { data, isPending, error } = useQuery({
+        queryKey: ['menuItems'],
+        queryFn: fetchMenuItems,
+    })
 
-  const { data, isPending, error } = useQuery({
-    queryKey: ['menuItems'],
-    queryFn: fetchMenuItems,
-  })
+    if (isPending) return <div className='mt-5'><MeatballLoader /></div>
+    if (error) return <p>Error al cargar</p>
 
-  if (isPending) return <MeatballLoader/>
-  if (error) return <p>Error al cargar</p>
-
-  return (
-    <div>
-      {data?.map((item) => (
-        <div key={item.id}>
-          {item.name}
+    return (
+        <div className='mt-5 flex gap-10 flex-wrap'>
+            {data?.map((item) => (
+                <div key={item.id}>
+                    <p className='font-bold'>{item.name}</p>
+                    <p>
+                        ${item.price.toLocaleString('es-CO')}
+                    </p>
+                </div>
+            ))}
         </div>
-      ))}
-    </div>
-  )
+    )
 }
