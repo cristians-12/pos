@@ -1,28 +1,19 @@
-// utils/supabase/createServerClient.js
-import { createClient } from '@supabase/supabase-js'
 
-export const createServerClient = async (access, refresh) => {
-    const supabase = createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL,
-        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY,
-        {
-            auth: {
-                persistSession: false,
-                detectSessionInUrl: false,
-                autoRefreshToken: false
-            }
-        }
-    )
+import { createServerClient } from '@supabase/ssr'
+import { cookies } from 'next/headers'
 
-    const { data, error } = await supabase.auth.setSession({
-        access_token: access,
-        refresh_token: refresh
-    })
+export const createSupabaseServerClient = async () => {
+  const cookieStore = await cookies()
 
-    if (error) {
-        console.log("Error setting session:", error)
-        return { supabase: null, error }
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,
+    {
+      cookies: {
+        get(name: string) {
+          return cookieStore.get(name)?.value
+        },
+      },
     }
-
-    return { supabase, session: data.session, error: null }
+  )
 }

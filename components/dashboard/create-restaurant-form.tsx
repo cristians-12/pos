@@ -48,7 +48,6 @@ export default function CreateRestaurantForm({ onSubmit }) {
       {({ setFieldValue, isSubmitting }) => (
         <Form className='flex flex-col w-full max-w-2xl mx-auto items-center gap-5'>
           <div className="w-full relative">
-            <label className="font-semibold mb-2 block">Imagen de Portada</label>
             <div className="relative w-full h-48 bg-gray-200 rounded-xl overflow-hidden group">
               <Image
                 src={coverPreview || userPlaceholder}
