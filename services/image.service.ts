@@ -43,7 +43,7 @@ export async function deleteOldImage(supa: any, imageUrl: string | null) {
     }
 }
 
-export const getMenuImageUrl = (path: string, width = 500, bucketName: string) => {
+export const getMenuImageUrl = (path: string, bucketName: string, width = 500) => {
     const { data } = supabase.storage
         .from(bucketName)
         .getPublicUrl(path, {

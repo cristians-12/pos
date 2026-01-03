@@ -32,14 +32,14 @@ export default function MenuItemList() {
     return (
         <div className='mt-5 flex gap-10 flex-wrap'>
             {data?.map((item) => (
-                <div key={item.id}>
+                <div className='flex flex-col items-center ' key={item.id}>
                     {item.image_url && (
                         <Image
-                            src={getMenuImageUrl(item.image_path, 500, 'menu')}
+                            src={getMenuImageUrl(item.image_url, 'menu')}
                             alt={item.name}
-                            width={500}
-                            height={500}
-                            className="rounded-lg"
+                            width={300}
+                            height={200}
+                            className="rounded-lg h-80 w-80 object-cover"
                         />
                     )}
                     <p className='font-bold'>{item.name}</p>
