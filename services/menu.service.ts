@@ -1,6 +1,7 @@
 "use server";
 import { createSupabaseServerClient } from "@/utils/supabase/createServerClient";
 import { cookies } from "next/headers";
+import { uploadImage } from "./image.service";
 
 
 
@@ -9,6 +10,7 @@ export interface CreateMenuData {
     name: string;
     price: number;
     ingredients: string[];
+    image: File | null;
 }
 
 export const createMenu = async (data: CreateMenuData) => {
@@ -23,22 +25,38 @@ export const createMenu = async (data: CreateMenuData) => {
 
     const { data: restaurant } = await supabase
         .from('restaurant')
-        .select('id')
+        .select('*')
         .eq('user_id', user?.id)
         .single();
 
     const restaurantId = restaurant?.id;
+
+    let image_url: string | null = null;
+    if (data.image) {
+        image_url = await uploadImage(
+            supabase,
+            data.image,
+            restaurant.name,
+            user.id,
+            'menu'
+        )
+    }
+    
+    console.log('imagen es', image_url)
 
     const { data: menuData, error: menuError } = await supabase
         .from('menu_item')
         .insert({
             name: data.name,
             price: data.price,
-            restaurant_id: restaurantId
+            restaurant_id: restaurantId,
+            image_url
         })
         .select()
         .single();
     if (menuError) throw menuError;
+
+
 
     if (data.ingredients.length > 0 && menuData) {
         const ingredientsToInsert = data.ingredients.map((ingredientId) => ({
@@ -52,6 +70,8 @@ export const createMenu = async (data: CreateMenuData) => {
 
         if (ingredientsError) throw ingredientsError;
     }
+
+
 
     return menuData;
 };
