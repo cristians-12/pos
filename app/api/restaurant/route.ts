@@ -1,42 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/utils/supabase'
 import { uploadImage } from '@/services/image.service'
-import { createServerClient } from '@supabase/ssr'
 import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 
 
-
-
-
 export async function GET(req: NextRequest) {
-  const cookies = req.headers.get("cookie") || "";
+  const supabase = await createSupabaseServerClient()
 
-  const access = cookies.split("; ").find(c => c.startsWith("access_token"))?.split("=")[1];
-  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token"))?.split("=")[1];
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser()
 
-  if (!access || !refresh)
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 })
-
-  await supabase.auth.setSession({
-    access_token: access,
-    refresh_token: refresh
-  })
-
-  const { data: userData } = await supabase.auth.getUser();
-
-  const user = userData?.user;
-
-  if (!user)
-    return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
+  if (authError || !user) {
+    return NextResponse.json(
+      { error: 'No autorizado' },
+      { status: 401 }
+    )
+  }
 
   const { data: restaurant, error } = await supabase
-    .from("restaurant")
-    .select("*")
-    .eq("user_id", user.id)
+    .from('restaurant')
+    .select('*')
+    .eq('user_id', user.id)
     .maybeSingle()
 
-  if (error)
-    return NextResponse.json({ error: error.message }, { status: 400 })
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 400 }
+    )
+  }
 
   return NextResponse.json(restaurant)
 }

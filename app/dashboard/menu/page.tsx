@@ -1,4 +1,5 @@
 import CreateMenuForm from '@/components/dashboard/menu/create-menu-item-form';
+import MenuItemList from '@/components/dashboard/menu/menu-item-list';
 import React from 'react';
 
 
@@ -9,6 +10,7 @@ export default function page() {
             <CreateMenuForm
                 ingredients={[]}
             />
+            <MenuItemList />
         </section>
     );
 }
