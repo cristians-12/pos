@@ -85,6 +85,22 @@ export const deleteMenu = async (id: number) => {
         throw new Error("Usuario no autenticado");
     }
 
+    const { data: item } = await supabase
+        .from('menu_item')
+        .select('image_url')
+        .eq('id', id)
+        .single()
+
+    if (item?.image_url) {
+        const { error: storageError } = await supabase.storage
+            .from('menu')
+            .remove([item.image_url])
+
+        if (storageError) {
+            console.error("Error al eliminar imagen del storage:", storageError)
+        }
+    }
+
     const { error } = await supabase
         .from('menu_item')
         .delete()

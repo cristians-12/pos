@@ -39,22 +39,29 @@ export default async function RestaurantPublicPage({
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <div className="relative h-64 md:h-80 bg-gray-200 overflow-hidden">
+            <div className="relative h-64 md:h-60 bg-gray-200 overflow-hidden">
                 {getPublicUrl(restaurant.cover_image_url, 'avatars') ? (
-                    <Image
-                        src={getPublicUrl(restaurant.cover_image_url, 'avatars')!}
-                        alt="Portada"
-                        fill
-                        className="object-cover"
-                    />
+                    <>
+                        <Image
+                            src={getPublicUrl(restaurant.cover_image_url, 'avatars')!}
+                            alt="Portada"
+                            fill
+                            sizes="100vw"
+                            quality={100}
+                            className="object-cover"
+                        />
+
+                        {/* Overlay oscuro difuminado */}
+                        <div className="absolute inset-0 bg-black/40 backdrop-blur-[10px]" />
+                    </>
                 ) : (
                     <div className="w-full h-full bg-gradient-to-r from-primary-400 to-primary-600" />
                 )}
             </div>
 
-            <div className="max-w-4xl mx-auto px-4 -mt-16 relative z-10">
+            <div className="w-full px-20 -mt-16 relative z-10">
                 <div className="flex flex-col items-center md:flex-row md:items-end gap-4 mb-8">
-                    <div className="size-32 rounded-full w-48 h-48 border-4 border-white shadow-lg overflow-hidden bg-white shrink-0">
+                    <div className="size-32 rounded-full w-56 h-56 border-4 border-white shadow-lg overflow-hidden bg-white shrink-0">
                         {getPublicUrl(restaurant.image_url, 'avatars') ? (
                             <Image
                                 src={getPublicUrl(restaurant.image_url, 'avatars')!}
@@ -101,7 +108,7 @@ export default async function RestaurantPublicPage({
                     </div>
                 </div>
 
-                <div className="bg-white rounded-2xl shadow-sm p-6 mb-8">
+                <div className="bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
                     <h2 className="text-xl font-bold text-gray-800 mb-6">Nuestro menú</h2>
                     {menuItems && menuItems.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
