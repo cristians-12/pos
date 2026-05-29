@@ -1,8 +1,9 @@
+import MenuProductCard from '@/components/public/menu-product-card'
 import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 import { getPublicUrl } from '@/services/image.service'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { HiOutlineMapPin, HiOutlinePhone, HiOutlinePhoto, HiOutlineRectangleGroup } from 'react-icons/hi2'
+import { HiOutlineMapPin, HiOutlinePhone, HiOutlineRectangleGroup } from 'react-icons/hi2'
 import { FaWhatsapp } from 'react-icons/fa'
 
 export default async function RestaurantPublicPage({
@@ -110,27 +111,7 @@ export default async function RestaurantPublicPage({
                     {menuItems && menuItems.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {menuItems.map((item) => (
-                                <div key={item.id} className="bg-gray-50 rounded-xl cursor-pointer overflow-hidden hover:shadow-md transition-shadow">
-                                    {getPublicUrl(item.image_url, 'menu') ? (
-                                        <Image
-                                            src={getPublicUrl(item.image_url, 'menu')!}
-                                            alt={item.name}
-                                            width={400}
-                                            height={500}
-                                            className="w-full md:h-64 object-cover"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-44 bg-gray-200 flex items-center justify-center">
-                                            <HiOutlinePhoto className="size-10 text-primary-500/50" />
-                                        </div>
-                                    )}
-                                    <div className="p-4">
-                                        <h3 className="font-semibold text-gray-800">{item.name}</h3>
-                                        <p className="text-primary-500 font-bold text-lg mt-1">
-                                            ${item.price?.toLocaleString('es-CO')}
-                                        </p>
-                                    </div>
-                                </div>
+                                <MenuProductCard key={item.id} item={item} />
                             ))}
                         </div>
                     ) : (
