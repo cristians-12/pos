@@ -66,7 +66,7 @@ export default function RestaurantInfo({ restaurant: initial }: { restaurant: Re
             <div className="w-full relative">
               <div className="relative w-full h-48 bg-gray-200 rounded-xl overflow-hidden group">
                 <Image
-                  src={coverPreview || restaurant.cover_image_url || userPlaceholder}
+                  src={coverPreview || getPublicUrl(restaurant.cover_image_url, 'avatars') || userPlaceholder}
                   alt="Portada"
                   fill
                   className="object-cover"
@@ -92,7 +92,7 @@ export default function RestaurantInfo({ restaurant: initial }: { restaurant: Re
             <div className="relative -mt-16 z-10">
               <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group">
                 <Image
-                  src={logoPreview || restaurant.image_url || userPlaceholder}
+                  src={logoPreview || getPublicUrl(restaurant.image_url, 'avatars') || userPlaceholder}
                   alt="Logo"
                   fill
                   className="object-cover"

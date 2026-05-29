@@ -36,6 +36,7 @@ export default function RootLayout({
     <html lang="es" className={poppins.variable}> 
       <body
         className={`${poppins.variable} antialiased`}
+        suppressHydrationWarning
       >
         <Providers>
           {children}

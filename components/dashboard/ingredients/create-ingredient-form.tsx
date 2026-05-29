@@ -53,7 +53,7 @@ export default function CreateIngredientForm({ onSuccess }: Props) {
                     </div>
                     <button
                         type="submit"
-                        className="bg-[#172293] text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-primary-500 transition-colors"
+                        className="bg-primary-800 text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-primary-500 transition-colors"
                     >
                         Guardar ingrediente
                     </button>
