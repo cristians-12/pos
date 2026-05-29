@@ -13,6 +13,7 @@ export default function SideBar() {
                 <a href="/dashboard/restaurant" className="hover:text-primary-100">Mi restaurante</a>
                 <a href="/dashboard/ingredients" className="hover:text-primary-100">Mis ingredientes</a>
                 <a href="/dashboard/settings" className="hover:text-primary-100">Ajustes</a>
+                <a href="/dashboard/categories" className="hover:text-primary-100">Mis categorias</a>
                 <button onClick={logOut} className='justify-self-center'>Cerrar sesion</button>
             </nav>
         </aside>
