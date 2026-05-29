@@ -13,6 +13,7 @@ interface Ingredient {
     name: string
     quantity: number
     price: number
+    unit: string
 }
 
 export default function IngredientsPage() {

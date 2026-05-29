@@ -5,6 +5,7 @@ export interface CreateIngredientData {
     name: string;
     quantity: number;
     price: number;
+    unit: string;
 }
 
 export const createIngredient = async (data: CreateIngredientData) => {
@@ -39,6 +40,7 @@ export const createIngredient = async (data: CreateIngredientData) => {
             name: data.name,
             quantity: data.quantity,
             price: data.price,
+            unit: data.unit,
             restaurant_id: restaurant?.id
         })
         .select()
@@ -56,6 +58,7 @@ export interface UpdateIngredientData {
     name: string;
     quantity: number;
     price: number;
+    unit: string;
 }
 
 export const updateIngredient = async (data: UpdateIngredientData) => {
@@ -67,6 +70,7 @@ export const updateIngredient = async (data: UpdateIngredientData) => {
             name: data.name,
             quantity: data.quantity,
             price: data.price,
+            unit: data.unit,
         })
         .eq('id', data.id)
 

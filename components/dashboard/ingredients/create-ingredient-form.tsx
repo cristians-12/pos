@@ -1,7 +1,9 @@
 "use client"
 import InputFormik from "@/components/input-formik";
-import { Form, Formik } from "formik";
+import { Field, Form, Formik } from "formik";
 import { createIngredient } from "@/services/ingredient.service";
+
+const UNITS = ['g', 'kg', 'ml', 'l', 'unit'] as const
 
 interface Props {
     onSuccess?: () => void;
@@ -13,13 +15,15 @@ export default function CreateIngredientForm({ onSuccess }: Props) {
             initialValues={{
                 name: '',
                 quantity: 0,
-                price: 0
+                price: 0,
+                unit: 'unit'
             }}
             onSubmit={async (values, { resetForm }) => {
                 await createIngredient({
                     name: values.name,
                     quantity: values.quantity,
-                    price: values.price
+                    price: values.price,
+                    unit: values.unit
                 })
                 resetForm()
                 onSuccess?.()
@@ -42,6 +46,18 @@ export default function CreateIngredientForm({ onSuccess }: Props) {
                             type="number"
                             value={values.quantity}
                         />
+                    </div>
+                    <div>
+                        <label className="text-sm font-medium text-gray-700">Unidad</label>
+                        <Field
+                            as="select"
+                            name="unit"
+                            className="bg-white w-full p-3 rounded-lg border border-gray-300 mt-1"
+                        >
+                            {UNITS.map((u) => (
+                                <option key={u} value={u}>{u}</option>
+                            ))}
+                        </Field>
                     </div>
                     <div>
                         <label className="text-sm font-medium text-gray-700">Precio unitario</label>

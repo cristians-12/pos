@@ -3,6 +3,7 @@ interface Ingredient {
     name: string
     quantity: number
     price: number
+    unit: string
 }
 
 interface Props {
@@ -16,7 +17,7 @@ export default function IngredientCard({ item, onEdit, onDelete }: Props) {
         <div className="bg-white rounded-xl shadow p-4 flex items-center justify-between group">
             <div className="flex-1">
                 <p className="font-semibold text-gray-800">{item.name}</p>
-                <p className="text-sm text-gray-500">Cantidad: {item.quantity}</p>
+                <p className="text-sm text-gray-500">Cantidad: {item.quantity} {item.unit}</p>
             </div>
             <div className="flex items-center gap-3">
                 <p className="font-bold text-primary-500">${item.price?.toLocaleString('es-CO')}</p>
