@@ -41,7 +41,7 @@ export const createMenu = async (data: CreateMenuData) => {
             'menu'
         )
     }
-    
+
     console.log('imagen es', image_url)
 
     const { data: menuData, error: menuError } = await supabase
@@ -168,16 +168,16 @@ export const updateMenu = async (data: UpdateMenuData) => {
             .delete()
             .eq('menu_id', data.id)
 
-        const ingredientsToInsert = data.ingredients.map((ingredientId) => ({
-            menu_id: menuData.id,
-            ingredient_id: parseInt(ingredientId)
-        }));
+        data.ingredients.forEach(async (ingredientId) => {
+            const { error: ingredientsError } = await supabase
+                .from('menu_item_ingredient')
+                .insert({
+                    menu_item_id: menuData.id,
+                    ingredient_id: parseInt(ingredientId)
+                })
+            if (ingredientsError) throw ingredientsError;
+        })
 
-        const { error: ingredientsError } = await supabase
-            .from('ingredient')
-            .insert(ingredientsToInsert);
-
-        if (ingredientsError) throw ingredientsError;
     }
 
     return menuData;
