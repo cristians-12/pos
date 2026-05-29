@@ -50,3 +50,25 @@ export const createIngredient = async (data: CreateIngredientData) => {
 
     return ingredient
 }
+
+export interface UpdateIngredientData {
+    id: number;
+    name: string;
+    quantity: number;
+    price: number;
+}
+
+export const updateIngredient = async (data: UpdateIngredientData) => {
+    const supabase = await createSupabaseServerClient()
+
+    const { error } = await supabase
+        .from('ingredient')
+        .update({
+            name: data.name,
+            quantity: data.quantity,
+            price: data.price,
+        })
+        .eq('id', data.id)
+
+    if (error) throw error
+}

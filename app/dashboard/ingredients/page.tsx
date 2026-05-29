@@ -1,6 +1,8 @@
 "use client"
 
 import CreateIngredientForm from "@/components/dashboard/ingredients/create-ingredient-form"
+import EditIngredientForm from "@/components/dashboard/ingredients/edit-ingredient-form"
+import IngredientCard from "@/components/dashboard/ingredients/ingredient-card"
 import MeatballLoader from "@/components/loaders/loader"
 import { supabase } from "@/utils/supabase/supabase.client"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -14,7 +16,8 @@ interface Ingredient {
 }
 
 export default function IngredientsPage() {
-    const [openModal, setOpenModal] = useState(false)
+    const [openCreateModal, setOpenCreateModal] = useState(false)
+    const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null)
     const queryClient = useQueryClient()
 
     const { data: ingredients, isPending } = useQuery({
@@ -38,8 +41,13 @@ export default function IngredientsPage() {
         }
     })
 
-    const handleSuccess = () => {
-        setOpenModal(false)
+    const handleCreateSuccess = () => {
+        setOpenCreateModal(false)
+        queryClient.invalidateQueries({ queryKey: ['ingredients'] })
+    }
+
+    const handleEditSuccess = () => {
+        setEditingIngredient(null)
         queryClient.invalidateQueries({ queryKey: ['ingredients'] })
     }
 
@@ -48,7 +56,7 @@ export default function IngredientsPage() {
             <div className="flex justify-between items-center mb-6">
                 <h1 className="text-2xl font-bold text-gray-800">Mis ingredientes</h1>
                 <button
-                    onClick={() => setOpenModal(true)}
+                    onClick={() => setOpenCreateModal(true)}
                     className="bg-primary-800 text-white px-5 py-2.5 rounded-lg font-bold cursor-pointer hover:bg-primary-500 transition-colors flex items-center gap-2"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="size-5">
@@ -63,13 +71,16 @@ export default function IngredientsPage() {
             ) : ingredients && ingredients.length > 0 ? (
                 <div className="grid gap-4">
                     {ingredients.map((item) => (
-                        <div key={item.id} className="bg-white rounded-xl shadow p-4 flex items-center justify-between">
-                            <div>
-                                <p className="font-semibold text-gray-800">{item.name}</p>
-                                <p className="text-sm text-gray-500">Cantidad: {item.quantity}</p>
-                            </div>
-                            <p className="font-bold text-primary-500">${item.price?.toLocaleString('es-CO')}</p>
-                        </div>
+                        <IngredientCard
+                            key={item.id}
+                            item={item}
+                            onEdit={setEditingIngredient}
+                            onDelete={(item) => {
+                                if (confirm(`¿Eliminar "${item.name}"?`)) {
+                                    // delete logic
+                                }
+                            }}
+                        />
                     ))}
                 </div>
             ) : (
@@ -80,7 +91,7 @@ export default function IngredientsPage() {
                     </svg>
                     <p className="text-lg">No tienes ingredientes registrados</p>
                     <button
-                        onClick={() => setOpenModal(true)}
+                        onClick={() => setOpenCreateModal(true)}
                         className="text-primary-500 hover:underline mt-2 cursor-pointer"
                     >
                         Agregar primer ingrediente
@@ -88,10 +99,10 @@ export default function IngredientsPage() {
                 </div>
             )}
 
-            {openModal && (
+            {openCreateModal && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-                    onClick={() => setOpenModal(false)}
+                    onClick={() => setOpenCreateModal(false)}
                 >
                     <div
                         className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4"
@@ -100,7 +111,7 @@ export default function IngredientsPage() {
                         <div className="flex justify-between items-center mb-4">
                             <h2 className="text-xl font-bold text-gray-800">Agregar ingrediente</h2>
                             <button
-                                onClick={() => setOpenModal(false)}
+                                onClick={() => setOpenCreateModal(false)}
                                 className="text-gray-400 hover:text-gray-600 cursor-pointer"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="size-6">
@@ -108,7 +119,35 @@ export default function IngredientsPage() {
                                 </svg>
                             </button>
                         </div>
-                        <CreateIngredientForm onSuccess={handleSuccess} />
+                        <CreateIngredientForm onSuccess={handleCreateSuccess} />
+                    </div>
+                </div>
+            )}
+
+            {editingIngredient && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+                    onClick={() => setEditingIngredient(null)}
+                >
+                    <div
+                        className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex justify-between items-center mb-4">
+                            <h2 className="text-xl font-bold text-gray-800">Editar ingrediente</h2>
+                            <button
+                                onClick={() => setEditingIngredient(null)}
+                                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="size-6">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <EditIngredientForm
+                            item={editingIngredient}
+                            onSuccess={handleEditSuccess}
+                        />
                     </div>
                 </div>
             )}

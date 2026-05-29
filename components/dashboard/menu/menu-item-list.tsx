@@ -28,14 +28,28 @@ export default function MenuItemList() {
 
             const { data, error } = await supabase
                 .from('menu_item')
-                .select('*, menu_item_ingredient(ingredient_id)')
+                .select(`
+                            *,
+                            menu_item_ingredient(
+                                ingredient:ingredient!fk_menu_item_ingredient_to_ingredient(
+                                    id,
+                                    name,
+                                    price
+                                )
+                            )
+                        `)
                 .eq('restaurant_id', restaurant?.id)
                 .order('id', { ascending: false })
-
+            console.log('menu items', data)
             if (error) throw error
             return (data || []).map((item: any) => ({
                 ...item,
-                ingredient_ids: (item.menu_item_ingredient || []).map((pivot: any) => pivot.ingredient_id),
+                ingredient_ids: (item.menu_item_ingredient || []).map(
+                    (pivot: any) => pivot.ingredient?.id
+                ),
+                ingredients: (item.menu_item_ingredient || []).map(
+                    (pivot: any) => pivot.ingredient
+                ),
             }))
         }
     })
@@ -55,7 +69,7 @@ export default function MenuItemList() {
                 .from('ingredient')
                 .select('id, name')
                 .eq('restaurant_id', restaurant?.id)
-                .order('name')
+                .order('name');
 
             return (data || []).map((i) => ({ ...i, menu_item_id: 0 }))
         }
