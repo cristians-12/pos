@@ -7,44 +7,49 @@ import { useState } from 'react'
 
 interface Props {
     ingredients: IIngredient[]
+    onSuccess?: () => void
 }
 
-export default function CreateMenuForm({ ingredients }: Props) {
+export default function CreateMenuForm({ ingredients, onSuccess }: Props) {
     const [preview, setPreview] = useState<string | null>(null)
 
     const handleSubmit = async (values: CreateMenuData) => {
         await createMenu(values)
+        onSuccess?.()
     }
 
     return (
-        <>
-            <h2 className='font-bold my-5'>Agrega un platillo a tu menu</h2>
-            <Formik<CreateMenuData>
-                initialValues={{
-                    name: '',
-                    price: 0,
-                    ingredients: [],
-                    image: null,
-                }}
-                onSubmit={handleSubmit}
-            >
-                {({ values, setFieldValue }) => (
-                    <Form className="flex flex-col gap-2">
-
-                        <label>Nombre del platillo</label>
+        <Formik<CreateMenuData>
+            initialValues={{
+                name: '',
+                price: 0,
+                ingredients: [],
+                image: null,
+            }}
+            onSubmit={handleSubmit}
+        >
+            {({ values, setFieldValue }) => (
+                <Form className="flex flex-col gap-4">
+                    <div>
+                        <label className="text-sm font-medium text-gray-700">Nombre del platillo</label>
                         <InputFormik
                             value={values.name}
                             name="name"
                             type="text"
                         />
+                    </div>
 
-                        <label>Precio</label>
+                    <div>
+                        <label className="text-sm font-medium text-gray-700">Precio</label>
                         <InputFormik
                             value={values.price}
                             name="price"
                             type="number"
                         />
+                    </div>
 
+                    <div>
+                        <label className="text-sm font-medium text-gray-700">Imagen</label>
                         <input
                             type="file"
                             accept="image/*"
@@ -60,33 +65,41 @@ export default function CreateMenuForm({ ingredients }: Props) {
                                 }
                             }}
                         />
+                    </div>
 
-                        {preview && (
-                            <img
-                                src={preview}
-                                alt="Vista previa"
-                                className="mt-3 w-80 h-80 object-cover rounded-lg mx-auto cursor-pointer"
-                            />
-                        )}
+                    {preview && (
+                        <img
+                            src={preview}
+                            alt="Vista previa"
+                            className="w-80 h-80 object-cover rounded-lg mx-auto"
+                        />
+                    )}
 
-                        <div>
-                            <label>Tus ingredientes</label>
+                    <div>
+                        <label className="text-sm font-medium text-gray-700">Ingredientes</label>
+                        <div className="mt-2 space-y-2 max-h-48 overflow-y-auto">
                             {ingredients.map((ingredient) => (
-                                <label key={ingredient.id} className="block">
+                                <label key={ingredient.id} className="flex items-center gap-2 cursor-pointer">
                                     <Field
                                         type="checkbox"
                                         name="ingredients"
                                         value={ingredient.id.toString()}
+                                        className="accent-orange-400"
                                     />
-                                    {ingredient.name}
+                                    <span className="text-gray-700">{ingredient.name}</span>
                                 </label>
                             ))}
                         </div>
+                    </div>
 
-                        <button className='bg-orange-400 py-5 rounded-[7px] cursor-pointer font-bold' type="submit">Enviar</button>
-                    </Form>
-                )}
-            </Formik>
-        </>
+                    <button
+                        className="bg-orange-400 text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-orange-500 transition-colors"
+                        type="submit"
+                    >
+                        Guardar platillo
+                    </button>
+                </Form>
+            )}
+        </Formik>
     )
 }
