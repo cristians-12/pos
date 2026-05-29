@@ -2,6 +2,8 @@ import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 import { getPublicUrl } from '@/services/image.service'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import { HiOutlineMapPin, HiOutlinePhone, HiOutlinePhoto, HiOutlineRectangleGroup } from 'react-icons/hi2'
+import { FaWhatsapp } from 'react-icons/fa'
 
 export default async function RestaurantPublicPage({
     params,
@@ -86,18 +88,13 @@ export default async function RestaurantPublicPage({
                                 )}
                                 {restaurant.address && (
                                     <span className="flex items-center gap-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                        </svg>
+                                        <HiOutlineMapPin className="size-4 text-primary-500" />
                                         {restaurant.address}
                                     </span>
                                 )}
                                 {restaurant.phone_number && (
                                     <span className="flex items-center gap-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                        </svg>
+                                        <HiOutlinePhone className="size-4 text-primary-500" />
                                         {restaurant.phone_number}
                                     </span>
                                 )}
@@ -123,10 +120,8 @@ export default async function RestaurantPublicPage({
                                             className="w-full h-44 object-cover"
                                         />
                                     ) : (
-                                        <div className="w-full h-44 bg-gray-200 flex items-center justify-center text-gray-400">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-10">
-                                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-4.5-6.75h-9L3 18.75m18 0v.75a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 19.5v-.75m18 0h-18" />
-                                            </svg>
+                                        <div className="w-full h-44 bg-gray-200 flex items-center justify-center">
+                                            <HiOutlinePhoto className="size-10 text-primary-500/50" />
                                         </div>
                                     )}
                                     <div className="p-4">
@@ -140,14 +135,23 @@ export default async function RestaurantPublicPage({
                         </div>
                     ) : (
                         <div className="text-center py-12 text-gray-400">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-16 mx-auto mb-3">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-4.5-6.75h-9L3 18.75m18 0v.75a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 19.5v-.75m18 0h-18" />
-                            </svg>
+                            <HiOutlineRectangleGroup className="size-16 mx-auto mb-3 text-primary-500/50" />
                             <p className="text-lg">Este restaurante aún no tiene productos en su menú</p>
                         </div>
                     )}
                 </div>
             </div>
+            {restaurant.phone_number && (
+                <a
+                    href={`https://wa.me/${restaurant.phone_number.replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-all hover:scale-110"
+                    aria-label="Contactar por WhatsApp"
+                >
+                    <FaWhatsapp className="size-7" />
+                </a>
+            )}
         </div>
     )
 }
