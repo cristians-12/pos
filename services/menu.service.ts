@@ -76,6 +76,23 @@ export const createMenu = async (data: CreateMenuData) => {
     return menuData;
 };
 
+export const deleteMenu = async (id: number) => {
+    const supabase = await createSupabaseServerClient()
+
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+        throw new Error("Usuario no autenticado");
+    }
+
+    const { error } = await supabase
+        .from('menu_item')
+        .delete()
+        .eq('id', id)
+
+    if (error) throw error
+};
+
 export interface UpdateMenuData {
     id: number;
     name: string;
