@@ -3,13 +3,11 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { supabase } from './utils/supabase'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
 
     const { pathname } = request.nextUrl;
 
     let cookie = request.cookies.get('access_token');
-
-
 
     const protectedRoutes = ['/dashboard']
     const authRoutes = ['/auth/login', '/auth/signup']

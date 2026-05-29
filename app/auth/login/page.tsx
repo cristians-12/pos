@@ -25,7 +25,7 @@ export default function Page() {
     )
 }
 
-// Componente de loading mientras carga
+
 function LoginFormSkeleton() {
     return (
         <div className="m-auto flex flex-col gap-5 animate-pulse">
