@@ -2,7 +2,7 @@ import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 import Image from 'next/image'
 import { userPlaceholder } from '@/assets/images'
 import Link from 'next/link'
-import { getMenuImageUrl } from '@/services/image.service'
+import { getMenuImageUrl, getPublicUrl } from '@/services/image.service'
 
 export default async function DashboardPage() {
   const supabase = await createSupabaseServerClient()

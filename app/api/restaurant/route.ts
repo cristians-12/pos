@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { uploadImage } from '@/services/image.service'
+import { uploadImage, deleteOldImage } from '@/services/image.service'
 import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 
 
@@ -141,25 +141,21 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
-  const cookies = req.headers.get("cookie") || ""
+  const supabase = await createSupabaseServerClient()
 
-  const access = cookies.split("; ").find(c => c.startsWith("access_token="))?.split("=")[1]
-  const refresh = cookies.split("; ").find(c => c.startsWith("refresh_token="))?.split("=")[1]
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser()
 
-  if (!access || !refresh)
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 })
+  if (authError || !user) {
+    return NextResponse.json(
+      { error: 'No autorizado' },
+      { status: 401 }
+    )
+  }
 
-  const { supabase: supa, session, error: sessionError } = await createServerClient(access, refresh)
-
-  if (sessionError || !supa)
-    return NextResponse.json({ error: "Sesión inválida o expirada" }, { status: 401 })
-
-  const user = session?.user
-  if (!user)
-    return NextResponse.json({ error: "Usuario inválido" }, { status: 401 })
-
-  // Obtener restaurante existente
-  const { data: existing } = await supa
+  const { data: existing } = await supabase
     .from("restaurant")
     .select("*")
     .eq("user_id", user.id)
@@ -182,21 +178,21 @@ export async function PUT(req: NextRequest) {
 
   // Actualizar logo si hay nuevo
   if (logo && logo.size > 0) {
-    await deleteOldImage(supa, existing.image_url)
-    image_url = await uploadImage(supa, logo, "restaurants/logos", user.id, 'avatars')
+    await deleteOldImage(supabase, existing.image_url)
+    image_url = await uploadImage(supabase, logo, "restaurants/logos", user.id, 'avatars')
     if (!image_url)
       return NextResponse.json({ error: "Error subiendo logo" }, { status: 400 })
   }
 
   // Actualizar portada si hay nueva
   if (cover_image && cover_image.size > 0) {
-    await deleteOldImage(supa, existing.cover_image_url)
-    cover_image_url = await uploadImage(supa, cover_image, "restaurants/covers", user.id, 'avatars')
+    await deleteOldImage(supabase, existing.cover_image_url)
+    cover_image_url = await uploadImage(supabase, cover_image, "restaurants/covers", user.id, 'avatars')
     if (!cover_image_url)
       return NextResponse.json({ error: "Error subiendo portada" }, { status: 400 })
   }
 
-  const { data, error } = await supa
+  const { data, error } = await supabase
     .from("restaurant")
     .update({
       name,
