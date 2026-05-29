@@ -54,13 +54,13 @@ export default async function RestaurantPublicPage({
 
             <div className="max-w-4xl mx-auto px-4 -mt-16 relative z-10">
                 <div className="flex flex-col items-center md:flex-row md:items-end gap-4 mb-8">
-                    <div className="size-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white shrink-0">
+                    <div className="size-32 rounded-full w-48 h-48 border-4 border-white shadow-lg overflow-hidden bg-white shrink-0">
                         {getPublicUrl(restaurant.image_url, 'avatars') ? (
                             <Image
                                 src={getPublicUrl(restaurant.image_url, 'avatars')!}
                                 alt={restaurant.name}
-                                width={128}
-                                height={128}
+                                width={508}
+                                height={508}
                                 className="size-full object-cover"
                             />
                         ) : (
@@ -70,28 +70,33 @@ export default async function RestaurantPublicPage({
                         )}
                     </div>
                     <div className="text-center md:text-left">
-                        <h1 className="text-3xl font-bold text-gray-900">{restaurant.name}</h1>
-                        {restaurant.description && (
-                            <p className="text-gray-600 mt-1">{restaurant.description}</p>
-                        )}
+
                         <div className="flex flex-wrap gap-4 mt-2 justify-center md:justify-start text-sm text-gray-500">
-                            {restaurant.address && (
-                                <span className="flex items-center gap-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                    </svg>
-                                    {restaurant.address}
-                                </span>
-                            )}
-                            {restaurant.phone_number && (
-                                <span className="flex items-center gap-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                    </svg>
-                                    {restaurant.phone_number}
-                                </span>
-                            )}
+                            <div>
+                                <h1 className="text-3xl font-bold text-black">{restaurant.name}</h1>
+                                {restaurant.description && (
+                                    <p className="text-gray-600 mt-1">{restaurant.description}</p>
+                                )}
+                                {restaurant.address && (
+                                    <span className="flex items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                        </svg>
+                                        {restaurant.address}
+                                    </span>
+                                )}
+                                {restaurant.phone_number && (
+                                    <span className="flex items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                        </svg>
+                                        {restaurant.phone_number}
+                                    </span>
+                                )}
+                            </div>
+
+
                         </div>
                     </div>
                 </div>
@@ -101,7 +106,7 @@ export default async function RestaurantPublicPage({
                     {menuItems && menuItems.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {menuItems.map((item) => (
-                                <div key={item.id} className="bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                                <div key={item.id} className="bg-gray-50 rounded-xl cursor-pointer overflow-hidden hover:shadow-md transition-shadow">
                                     {getPublicUrl(item.image_url, 'menu') ? (
                                         <Image
                                             src={getPublicUrl(item.image_url, 'menu')!}
