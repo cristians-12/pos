@@ -36,9 +36,9 @@ export default async function DashboardPage() {
   return (
     <section className="p-6 space-y-6">
       <div className="flex items-center gap-4">
-        {restaurant?.image_url ? (
+        {getPublicUrl(restaurant?.image_url ?? null, 'avatars') ? (
           <Image
-            src={restaurant.image_url}
+            src={getPublicUrl(restaurant.image_url, 'avatars')!}
             alt={restaurant.name}
             width={64}
             height={64}
