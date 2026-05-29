@@ -4,7 +4,7 @@ import React from 'react';
 
 export default function SideBar() {
     return (
-        <aside className="w-[20%] h-screen bg-orange-400 shadow-md p-5 sticky top-0 hidden md:block text-white z-20">
+        <aside className="w-[20%] h-screen bg-[#172293] shadow-md p-5 sticky top-0 hidden md:block text-white z-20">
             <h2 className="text-xl font-bold mb-6">Dashboard</h2>
 
             <nav className="flex flex-col gap-3">

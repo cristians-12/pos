@@ -109,7 +109,7 @@ export default function EditMenuForm({ item, ingredients, onSuccess }: Props) {
                     </div>
 
                     <button
-                        className="bg-orange-400 text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-orange-500 transition-colors"
+                        className="bg-[#172293] text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-orange-500 transition-colors"
                         type="submit"
                     >
                         Guardar cambios
