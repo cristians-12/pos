@@ -57,18 +57,17 @@ export const createMenu = async (data: CreateMenuData) => {
 
 
     if (data.ingredients.length > 0 && menuData) {
-        const ingredientsToInsert = data.ingredients.map((ingredientId) => ({
-            menu_item_id: menuData.id,
-            ingredient_id: parseInt(ingredientId)
-        }));
 
-        const { error: ingredientsError } = await supabase
-            .from('menu_item_ingredient')
-            .insert(ingredientsToInsert);
-
-        if (ingredientsError) throw ingredientsError;
+        data.ingredients.forEach(async (ingredientId) => {
+            const { error: ingredientsError } = await supabase
+                .from('menu_item_ingredient')
+                .insert({
+                    menu_item_id: menuData.id,
+                    ingredient_id: parseInt(ingredientId)
+                });
+            if (ingredientsError) throw ingredientsError;
+        })
     }
-
     return menuData;
 };
 

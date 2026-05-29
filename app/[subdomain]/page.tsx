@@ -116,8 +116,8 @@ export default async function RestaurantPublicPage({
                                             src={getPublicUrl(item.image_url, 'menu')!}
                                             alt={item.name}
                                             width={400}
-                                            height={300}
-                                            className="w-full h-44 object-cover"
+                                            height={500}
+                                            className="w-full md:h-64 object-cover"
                                         />
                                     ) : (
                                         <div className="w-full h-44 bg-gray-200 flex items-center justify-center">
