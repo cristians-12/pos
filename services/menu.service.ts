@@ -75,3 +75,77 @@ export const createMenu = async (data: CreateMenuData) => {
 
     return menuData;
 };
+
+export interface UpdateMenuData {
+    id: number;
+    name: string;
+    price: number;
+    ingredients: string[];
+    image: File | null;
+}
+
+export const updateMenu = async (data: UpdateMenuData) => {
+    const supabase = await createSupabaseServerClient()
+
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+        throw new Error("Usuario no autenticado");
+    }
+
+    const { data: restaurant } = await supabase
+        .from('restaurant')
+        .select('*')
+        .eq('user_id', user?.id)
+        .single();
+
+    let image_url: string | null = undefined as any;
+
+    if (data.image) {
+        image_url = await uploadImage(
+            supabase,
+            data.image,
+            restaurant.name,
+            user.id,
+            'menu'
+        )
+    }
+
+    const updateFields: any = {
+        name: data.name,
+        price: data.price,
+    }
+
+    if (image_url) {
+        updateFields.image_url = image_url
+    }
+
+    const { data: menuData, error: menuError } = await supabase
+        .from('menu_item')
+        .update(updateFields)
+        .eq('id', data.id)
+        .select()
+        .single();
+
+    if (menuError) throw menuError;
+
+    if (data.ingredients.length > 0) {
+        await supabase
+            .from('ingredient')
+            .delete()
+            .eq('menu_id', data.id)
+
+        const ingredientsToInsert = data.ingredients.map((ingredientId) => ({
+            menu_id: menuData.id,
+            ingredient_id: parseInt(ingredientId)
+        }));
+
+        const { error: ingredientsError } = await supabase
+            .from('ingredient')
+            .insert(ingredientsToInsert);
+
+        if (ingredientsError) throw ingredientsError;
+    }
+
+    return menuData;
+};
