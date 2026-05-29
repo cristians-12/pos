@@ -150,7 +150,7 @@ export default function CreateRestaurantForm({ onSubmit }) {
           </div>
 
           <button 
-            className='bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-lg cursor-pointer mt-5 w-full font-semibold transition-colors disabled:opacity-50' 
+            className='bg-primary-500 hover:bg-primary-600 text-white py-3 px-6 rounded-lg cursor-pointer mt-5 w-full font-semibold transition-colors disabled:opacity-50' 
             type="submit" 
             disabled={isSubmitting}
           >

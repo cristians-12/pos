@@ -140,7 +140,7 @@ export default function RestaurantInfo({ restaurant: initial }: { restaurant: Re
             </div>
 
             <div className="flex gap-3 w-full">
-              <button type="submit" disabled={isSubmitting} className="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold transition-colors disabled:opacity-50 cursor-pointer">
+              <button type="submit" disabled={isSubmitting} className="flex-1 bg-primary-500 hover:bg-primary-600 text-white py-3 px-6 rounded-lg font-semibold transition-colors disabled:opacity-50 cursor-pointer">
                 {isSubmitting ? 'Guardando...' : 'Guardar cambios'}
               </button>
               <button type="button" onClick={() => { setEditing(false); setLogoPreview(null); setCoverPreview(null) }} className="px-6 py-3 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-colors cursor-pointer">

@@ -1,5 +1,5 @@
 // components/MeatballLoader.jsx
-export default function MeatballLoader({ size = 'md', color = 'orange' }) {
+export default function MeatballLoader({ size = 'md', color = 'primary' }) {
   const sizes = {
     sm: 'w-2 h-2',
     md: 'w-3 h-3',
@@ -8,7 +8,7 @@ export default function MeatballLoader({ size = 'md', color = 'orange' }) {
   }
 
   const colors = {
-    orange: 'bg-orange-500',
+    primary: 'bg-primary-500',
     blue: 'bg-blue-500',
     green: 'bg-green-500',
     red: 'bg-red-500',

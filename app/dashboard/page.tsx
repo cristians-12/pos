@@ -45,7 +45,7 @@ export default async function DashboardPage() {
             className="rounded-full size-16 object-cover"
           />
         ) : (
-          <div className="size-16 rounded-full bg-orange-300 flex items-center justify-center text-white text-2xl font-bold">
+          <div className="size-16 rounded-full bg-primary-300 flex items-center justify-center text-white text-2xl font-bold">
             {restaurant?.name?.charAt(0) || '?'}
           </div>
         )}
@@ -59,7 +59,7 @@ export default async function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white rounded-xl shadow p-6 flex items-center gap-4">
-          <div className="size-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-500">
+          <div className="size-14 bg-primary-100 rounded-xl flex items-center justify-center text-primary-500">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-7">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-4.5-6.75h-9L3 18.75m18 0v.75a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 19.5v-.75m18 0h-18" />
             </svg>
@@ -102,7 +102,7 @@ export default async function DashboardPage() {
         <div className="bg-white rounded-xl shadow p-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold text-gray-800">Productos recientes</h2>
-            <Link href="/dashboard/menu" className="text-sm text-orange-500 hover:underline">
+            <Link href="/dashboard/menu" className="text-sm text-primary-500 hover:underline">
               Ver todos
             </Link>
           </div>
@@ -138,7 +138,7 @@ export default async function DashboardPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-4.5-6.75h-9L3 18.75m18 0v.75a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 19.5v-.75m18 0h-18" />
               </svg>
               <p>Aún no tienes productos en tu menú</p>
-              <Link href="/dashboard/menu" className="text-orange-500 hover:underline text-sm mt-1 inline-block">
+              <Link href="/dashboard/menu" className="text-primary-500 hover:underline text-sm mt-1 inline-block">
                 Agregar producto
               </Link>
             </div>
@@ -150,9 +150,9 @@ export default async function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href="/dashboard/menu"
-              className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-orange-300 hover:bg-orange-50 transition-colors"
+              className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors"
             >
-              <div className="size-10 bg-orange-100 rounded-lg flex items-center justify-center text-orange-500">
+              <div className="size-10 bg-primary-100 rounded-lg flex items-center justify-center text-primary-500">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>

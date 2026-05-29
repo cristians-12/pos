@@ -9,6 +9,12 @@ export async function proxy(request: NextRequest) {
 
     let cookie = request.cookies.get('access_token');
 
+    const isAuthenticated = cookie ? true : false;
+
+    if (pathname === '/auth/login' && isAuthenticated) {
+        return NextResponse.redirect(new URL('/dashboard', request.url))
+    }
+
     const protectedRoutes = ['/dashboard']
     const authRoutes = ['/auth/login', '/auth/signup']
 

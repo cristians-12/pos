@@ -29,7 +29,7 @@ export default function Loader({ color, size = 'md' }: LoaderProps) {
     animate-spin 
     rounded-full 
     border-solid 
-    border-orange-100
+    border-primary-100
     ${colorClass} 
     ${sizeClasses[size]}
   `;

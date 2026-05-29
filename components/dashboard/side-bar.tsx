@@ -8,11 +8,11 @@ export default function SideBar() {
             <h2 className="text-xl font-bold mb-6">Dashboard</h2>
 
             <nav className="flex flex-col gap-3">
-                <a href="/dashboard" className="hover:text-orange-100">Inicio</a>
-                <a href="/dashboard/menu" className="hover:text-orange-100">Mi Menu</a>
-                <a href="/dashboard/restaurant" className="hover:text-orange-100">Mi restaurante</a>
-                <a href="/dashboard/ingredients" className="hover:text-orange-100">Mis ingredientes</a>
-                <a href="/dashboard/settings" className="hover:text-orange-100">Ajustes</a>
+                <a href="/dashboard" className="hover:text-primary-100">Inicio</a>
+                <a href="/dashboard/menu" className="hover:text-primary-100">Mi Menu</a>
+                <a href="/dashboard/restaurant" className="hover:text-primary-100">Mi restaurante</a>
+                <a href="/dashboard/ingredients" className="hover:text-primary-100">Mis ingredientes</a>
+                <a href="/dashboard/settings" className="hover:text-primary-100">Ajustes</a>
                 <button onClick={logOut} className='justify-self-center'>Cerrar sesion</button>
             </nav>
         </aside>

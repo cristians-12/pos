@@ -84,7 +84,7 @@ export default function CreateMenuForm({ ingredients, onSuccess }: Props) {
                                         type="checkbox"
                                         name="ingredients"
                                         value={ingredient.id.toString()}
-                                        className="accent-orange-400"
+                                        className="accent-primary-400"
                                     />
                                     <span className="text-gray-700">{ingredient.name}</span>
                                 </label>
@@ -93,7 +93,7 @@ export default function CreateMenuForm({ ingredients, onSuccess }: Props) {
                     </div>
 
                     <button
-                        className="bg-[#172293] text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-orange-500 transition-colors"
+                        className="bg-[#172293] text-white py-3 rounded-lg font-bold cursor-pointer hover:bg-primary-500 transition-colors"
                         type="submit"
                     >
                         Guardar platillo

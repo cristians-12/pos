@@ -95,7 +95,7 @@ const LoginForm = () => {
             </div>
 
             <CustomButton
-                className="bg-orange-300 rounded-2xl font-bold py-3 mx-3"
+                className="bg-primary-300 rounded-2xl font-bold py-3 mx-3"
                 innerText="Iniciar Sesión"
                 loading={formik.isSubmitting}
                 disabled={formik.isSubmitting}

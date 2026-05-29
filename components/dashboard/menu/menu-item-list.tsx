@@ -95,7 +95,7 @@ export default function MenuItemList() {
                         </div>
                         <div className="p-4">
                             <p className='font-bold text-gray-800'>{item.name}</p>
-                            <p className='text-orange-500 font-bold mt-1'>
+                            <p className='text-primary-500 font-bold mt-1'>
                                 ${item.price?.toLocaleString('es-CO')}
                             </p>
                         </div>

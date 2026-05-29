@@ -48,7 +48,7 @@ export default async function RestaurantPublicPage({
                         className="object-cover"
                     />
                 ) : (
-                    <div className="w-full h-full bg-gradient-to-r from-orange-400 to-orange-600" />
+                    <div className="w-full h-full bg-gradient-to-r from-primary-400 to-primary-600" />
                 )}
             </div>
 
@@ -64,7 +64,7 @@ export default async function RestaurantPublicPage({
                                 className="size-full object-cover"
                             />
                         ) : (
-                            <div className="size-full bg-orange-200 flex items-center justify-center text-orange-500 text-4xl font-bold">
+                            <div className="size-full bg-primary-200 flex items-center justify-center text-primary-500 text-4xl font-bold">
                                 {restaurant.name.charAt(0)}
                             </div>
                         )}
@@ -124,7 +124,7 @@ export default async function RestaurantPublicPage({
                                     )}
                                     <div className="p-4">
                                         <h3 className="font-semibold text-gray-800">{item.name}</h3>
-                                        <p className="text-orange-500 font-bold text-lg mt-1">
+                                        <p className="text-primary-500 font-bold text-lg mt-1">
                                             ${item.price?.toLocaleString('es-CO')}
                                         </p>
                                     </div>
