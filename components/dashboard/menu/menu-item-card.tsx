@@ -23,8 +23,8 @@ export default function MenuItemCard({ item, onEdit, onDelete }: MenuItemCardPro
                         src={getMenuImageUrl(item.image_url, 'menu')}
                         alt={item.name}
                         width={400}
-                        height={300}
-                        className="w-full h-52 object-cover"
+                        height={400}
+                        className="w-full h-64 object-cover"
                     />
                 ) : (
                     <div className="w-full h-52 bg-gray-100 flex items-center justify-center text-gray-400">
