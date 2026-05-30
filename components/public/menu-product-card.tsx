@@ -22,7 +22,14 @@ export default function MenuProductCard({ item, onAddToCart }: Props) {
     const handleAdd = () => {
         onAddToCart?.(item)
         setAdded(true)
-        saveInStorage('cart', JSON.stringify([...JSON.parse(localStorage.getItem('cart') || '[]'), {...item, quantity: 1}]))
+        const currentCart = JSON.parse(localStorage.getItem('cart') || '[]')
+        const existing = currentCart.findIndex((i: any) => i.id === item.id)
+        if (existing >= 0) {
+            currentCart[existing].quantity += 1
+        } else {
+            currentCart.push({ ...item, quantity: 1 })
+        }
+        saveInStorage('cart', JSON.stringify(currentCart))
     }
 
     return (

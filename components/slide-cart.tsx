@@ -26,7 +26,19 @@ export default function SliderCart({ onClose }: Props) {
         saveInStorage('cart', JSON.stringify(updated))
     }
 
-    const total = items.reduce((sum: number, item: any) => sum + Number(item.price), 0)
+    const updateQuantity = (id: number, delta: number) => {
+        const updated = items
+            .map((item) =>
+                item.id === id
+                    ? { ...item, quantity: Math.max(1, (item.quantity || 1) + delta) }
+                    : item
+            )
+            .filter((item) => item.quantity > 0)
+        setItems(updated)
+        saveInStorage('cart', JSON.stringify(updated))
+    }
+
+    const total = items.reduce((sum: number, item: any) => sum + Number(item.price) * (item.quantity || 1), 0)
 
     return (
         <div className="fixed inset-0 z-50 flex">
@@ -44,7 +56,7 @@ export default function SliderCart({ onClose }: Props) {
                         <p className="text-gray-400 text-center py-10">Carrito vacío</p>
                     ) : (
                         items.map((item: any) => (
-                            <CartCard key={item.id} item={item} onRemove={removeFromCart} />
+                            <CartCard key={item.id} item={item} onRemove={removeFromCart} onUpdateQuantity={updateQuantity} />
                         ))
                     )}
                 </div>
