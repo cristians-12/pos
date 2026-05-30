@@ -51,7 +51,7 @@ export default async function RestaurantPublicPage({
                             alt="Portada"
                             fill
                             sizes="100vw"
-                            quality={100}
+                            quality={70}
                             className="object-cover"
                         />
 

@@ -22,7 +22,7 @@ export default function MenuProductCard({ item, onAddToCart }: Props) {
     const handleAdd = () => {
         onAddToCart?.(item)
         setAdded(true)
-        saveInStorage('cart', JSON.stringify([...JSON.parse(localStorage.getItem('cart') || '[]'), item]))
+        saveInStorage('cart', JSON.stringify([...JSON.parse(localStorage.getItem('cart') || '[]'), {...item, quantity: 1}]))
     }
 
     return (
