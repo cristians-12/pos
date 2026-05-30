@@ -1,6 +1,9 @@
+'use client'
+import useLocalStorage from '@/hooks/useLocalStorage'
 import { getPublicUrl } from '@/services/image.service'
 import Image from 'next/image'
-import { HiOutlinePhoto } from 'react-icons/hi2'
+import { useState } from 'react'
+import { HiOutlinePhoto, HiOutlineShoppingCart } from 'react-icons/hi2'
 
 interface Props {
     item: {
@@ -9,11 +12,21 @@ interface Props {
         price: number
         image_url: string | null
     }
+    onAddToCart?: (item: Props['item']) => void
 }
 
-export default function MenuProductCard({ item }: Props) {
+export default function MenuProductCard({ item, onAddToCart }: Props) {
+    const [added, setAdded] = useState(false)
+    const { saveInStorage } = useLocalStorage()
+
+    const handleAdd = () => {
+        onAddToCart?.(item)
+        setAdded(true)
+        saveInStorage('cart', JSON.stringify([...JSON.parse(localStorage.getItem('cart') || '[]'), item]))
+    }
+
     return (
-        <div className="bg-gray-50 rounded-xl cursor-pointer overflow-hidden hover:shadow-md transition-shadow">
+        <div className="bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
             {getPublicUrl(item.image_url, 'menu') ? (
                 <Image
                     src={getPublicUrl(item.image_url, 'menu')!}
@@ -32,6 +45,16 @@ export default function MenuProductCard({ item }: Props) {
                 <p className="text-primary-500 font-bold text-lg mt-1">
                     ${item.price?.toLocaleString('es-CO')}
                 </p>
+                <button
+                    onClick={handleAdd}
+                    className="mt-3 w-full flex items-center justify-center gap-2 bg-primary-800 text-white py-2.5 rounded-lg font-semibold hover:bg-primary-500 transition-colors cursor-pointer"
+                >
+                    {added ? (
+                        <>Agregado ✓</>
+                    ) : (
+                        <><HiOutlineShoppingCart className="size-5" /> Agregar</>
+                    )}
+                </button>
             </div>
         </div>
     )
