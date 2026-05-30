@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from '@/utils/supabase/createServerClient'
 import { getPublicUrl } from '@/services/image.service'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { HiOutlineMapPin, HiOutlinePhone, HiOutlineRectangleGroup } from 'react-icons/hi2'
+import { HiOutlineMapPin, HiOutlinePhone, HiOutlineRectangleGroup, HiShoppingCart } from 'react-icons/hi2'
 import { FaWhatsapp } from 'react-icons/fa'
 
 export default async function RestaurantPublicPage({
@@ -133,6 +133,9 @@ export default async function RestaurantPublicPage({
                     <FaWhatsapp className="size-7" />
                 </a>
             )}
+            <div className='fixed bottom-25 z-30 rounded-full right-6 p-4 cursor-pointer bg-primary-500 hover:scale-110 transition-all'>
+                <HiShoppingCart fill="white" size={30} />
+            </div>
         </div>
     )
 }
