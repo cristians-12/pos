@@ -20,7 +20,7 @@ export default function IngredientCard({ item, onEdit, onDelete }: Props) {
                 <p className="text-sm text-gray-500">Cantidad: {item.quantity} {item.unit}</p>
             </div>
             <div className="flex items-center gap-3">
-                <p className="font-bold text-primary-500">${item.price?.toLocaleString('es-CO')}</p>
+                <p className="font-bold text-primary-500">$ {new Intl.NumberFormat('es-CO').format(Number(item.price || 0))}</p>
                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                         onClick={() => onEdit(item)}

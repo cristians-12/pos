@@ -55,7 +55,7 @@ export default function MenuItemCard({ item, onEdit, onDelete }: MenuItemCardPro
             <div className="p-4">
                 <p className='font-bold text-gray-800'>{item.name}</p>
                 <p className='text-primary-500 font-bold mt-1'>
-                    ${item.price?.toLocaleString('es-CO')}
+                    $ {new Intl.NumberFormat('es-CO').format(Number(item.price || 0))}
                 </p>
             </div>
         </div>

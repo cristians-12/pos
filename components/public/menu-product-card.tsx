@@ -50,7 +50,7 @@ export default function MenuProductCard({ item, onAddToCart }: Props) {
             <div className="p-4">
                 <h3 className="font-semibold text-gray-800">{item.name}</h3>
                 <p className="text-primary-500 font-bold text-lg mt-1">
-                    ${item.price?.toLocaleString('es-CO')}
+                    $ {new Intl.NumberFormat('es-CO').format(Number(item.price || 0))}
                 </p>
                 <button
                     onClick={handleAdd}

@@ -127,7 +127,7 @@ export default async function DashboardPage() {
                   )}
                   <div className="flex-1">
                     <p className="font-medium text-gray-800">{item.name}</p>
-                    <p className="text-sm text-gray-500">${item.price?.toLocaleString('es-CO')}</p>
+                    <p className="text-sm text-gray-500">$ {new Intl.NumberFormat('es-CO').format(Number(item.price || 0))}</p>
                   </div>
                 </div>
               ))}

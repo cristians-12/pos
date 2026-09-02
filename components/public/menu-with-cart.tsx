@@ -84,7 +84,7 @@ export default function MenuWithCart({ items }: Props) {
                                     <div key={i} className="flex items-center justify-between bg-gray-50 rounded-lg p-3">
                                         <div>
                                             <p className="font-semibold text-gray-800">{item.name}</p>
-                                            <p className="text-primary-500 font-bold">${Number(item.price).toLocaleString('es-CO')}</p>
+                                            <p className="text-primary-500 font-bold">$ {new Intl.NumberFormat('es-CO').format(Number(item.price))}</p>
                                         </div>
                                         <button
                                             onClick={() => removeFromCart(i)}
@@ -101,7 +101,7 @@ export default function MenuWithCart({ items }: Props) {
                             <div className="border-t p-4 space-y-3">
                                 <div className="flex justify-between text-lg font-bold text-gray-800">
                                     <span>Total</span>
-                                    <span className="text-primary-500">${total.toLocaleString('es-CO')}</span>
+                                    <span className="text-primary-500">$ {new Intl.NumberFormat('es-CO').format(total)}</span>
                                 </div>
                                 <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-500 transition-colors cursor-pointer">
                                     Solicitar por WhatsApp
