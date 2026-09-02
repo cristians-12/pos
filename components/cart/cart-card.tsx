@@ -30,7 +30,7 @@ export default function CartCard({ item, onRemove, onUpdateQuantity }: Props) {
                 </div>
                 <div>
                     <p className="font-semibold text-gray-800 text-sm">{item.name}</p>
-                    <p className="text-primary-500 font-bold text-sm">${Number(item.price * item.quantity).toLocaleString('es-CO')}</p>
+                    <p className="text-primary-500 font-bold text-sm">$ {new Intl.NumberFormat('es-CO').format(Number(item.price * item.quantity))}</p>
                 </div>
             </div>
             <div className="flex items-center gap-2">
