@@ -31,15 +31,49 @@ export default async function RestaurantPublicPage({
         notFound()
     }
 
-    const { data: menuItems, error: menuError } = await supabase
-        .from('menu_item')
-        .select('*')
-        .eq('restaurant_id', restaurant.id)
-        .order('id', { ascending: false })
+    const [{ data: menuItems, error: menuError }, { data: categories }] = await Promise.all([
+        supabase
+            .from('menu_item')
+            .select('*, categories(id, name)')
+            .eq('restaurant_id', restaurant.id)
+            .order('id', { ascending: false }),
+        supabase
+            .from('categories')
+            .select('id, name')
+            .eq('restaurant_id', restaurant.id)
+            .order('name', { ascending: true }),
+    ])
 
     if (menuError) {
         console.error('Error fetching menu items:', menuError)
     }
+
+    const grouped = (() => {
+        type Group = { id: number | null; name: string; items: NonNullable<typeof menuItems> }
+        const map = new Map<string, Group>()
+        categories?.forEach((c) => map.set(String(c.id), { id: c.id, name: c.name, items: [] }))
+        const UNCATEGORIZED = 'uncategorized'
+        menuItems?.forEach((item: any) => {
+            const catId = item.category_id != null ? String(item.category_id) : null
+            const catRel = item.categories as { id: number; name: string } | null
+            const key = catId ?? (catRel?.id ? String(catRel.id) : null)
+            const name = catRel?.name ?? categories?.find((c) => String(c.id) === key)?.name ?? null
+            if (key && map.has(key)) {
+                map.get(key)!.items.push(item)
+            } else if (key && name) {
+                if (!map.has(key)) map.set(key, { id: Number(key), name, items: [] })
+                map.get(key)!.items.push(item)
+            } else {
+                if (!map.has(UNCATEGORIZED)) map.set(UNCATEGORIZED, { id: null, name: 'Otros / Sin categoría', items: [] })
+                map.get(UNCATEGORIZED)!.items.push(item)
+            }
+        })
+        const groups = Array.from(map.values()).filter((g) => g.items.length > 0)
+        if (groups.length === 0 && menuItems?.length) return [{ id: null, name: 'Todos', items: menuItems as any }]
+        const withCat = groups.filter((g) => g.id !== null)
+        const withoutCat = groups.filter((g) => g.id === null)
+        return [...withCat, ...withoutCat]
+    })()
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -63,7 +97,7 @@ export default async function RestaurantPublicPage({
                 )}
             </div>
 
-            <div className="w-full px-20 -mt-16 relative z-10">
+            <div className="w-full px-6 md:px-20 -mt-16 relative z-10">
                 <div className="flex flex-col items-center md:flex-row md:items-end gap-4 mb-8">
                     <div className="size-32 rounded-full w-56 h-56 border-4 border-white shadow-lg overflow-hidden bg-white shrink-0">
                         {getPublicUrl(restaurant.image_url, 'avatars') ? (
@@ -108,13 +142,41 @@ export default async function RestaurantPublicPage({
                 </div>
 
                 <div className="bg-white rounded-2xl shadow-sm p-6 mb-8 w-full">
-                    <h2 className="text-xl font-bold text-gray-800 mb-6">Nuestro menú</h2>
-                    {menuItems && menuItems.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {menuItems.map((item) => (
-                                <MenuProductCard key={item.id} item={item} />
-                            ))}
-                        </div>
+                    <h2 className="text-xl font-bold text-gray-800 mb-2">Nuestro menú</h2>
+
+                    {grouped.length > 0 && menuItems && menuItems.length > 0 ? (
+                        <>
+                            {grouped.length > 1 && (
+                                <div className="sticky top-0 z-20 bg-white/95 backdrop-blur -mx-6 px-6 py-3 mb-6 border-b flex gap-2 overflow-x-auto scrollbar-none">
+                                    {grouped.map((g) => (
+                                        <a
+                                            key={g.id ?? 'uncategorized'}
+                                            href={`#cat-${g.id ?? 'uncategorized'}`}
+                                            className="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-gray-100 hover:bg-primary-800 hover:text-white transition-colors"
+                                        >
+                                            {g.name} <span className="opacity-60">({g.items.length})</span>
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className="space-y-10">
+                                {grouped.map((group) => (
+                                    <section key={group.id ?? 'uncategorized'} id={`cat-${group.id ?? 'uncategorized'}`} className="scroll-mt-20">
+                                        <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2 mb-4">
+                                            <span className="w-1 h-6 bg-primary-800 rounded-full" />
+                                            {group.name}
+                                            <span className="text-sm font-normal text-gray-400">— {group.items.length} producto{group.items.length !== 1 ? 's' : ''}</span>
+                                        </h3>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                            {group.items.map((item) => (
+                                                <MenuProductCard key={item.id} item={item} />
+                                            ))}
+                                        </div>
+                                    </section>
+                                ))}
+                            </div>
+                        </>
                     ) : (
                         <div className="text-center py-12 text-gray-400">
                             <HiOutlineRectangleGroup className="size-16 mx-auto mb-3 text-primary-500/50" />
